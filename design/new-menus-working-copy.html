@@ -203,10 +203,10 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .pg{overflow-x:hidden}.in{overflow-x:clip}.v .vb.sr{width:0;margin:0}
 .pl div{flex-wrap:wrap}.pl div button{white-space:nowrap;padding:0 16px}
 /* the bar floats: a crisp edge, a lit rim and a real shadow */
-:root[data-g="1"] :is(#bar,#back){border:1px solid color-mix(in srgb,var(--fg) 20%,transparent)!important;box-shadow:0 1px 3px rgba(30,20,8,.14),0 6px 14px rgba(30,20,8,.12),0 18px 44px rgba(30,20,8,.24)!important}
-:root[data-g="1"][data-t=night] :is(#bar,#back){border-color:rgba(255,240,215,.26)!important;box-shadow:0 2px 6px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.75)!important}
-:root[data-g="1"] :is(#bar,#back)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.4)}
-:root[data-g="1"][data-t=night] :is(#bar,#back)::after{box-shadow:inset 0 1px 0 rgba(255,240,215,.16)}
+:root[data-g="1"] :is(#bar,#back){border:1px solid color-mix(in srgb,var(--fg) 7%,transparent)!important;box-shadow:0 2px 8px rgba(30,20,8,.06),0 12px 36px rgba(30,20,8,.16)!important}
+:root[data-g="1"][data-t=night] :is(#bar,#back){border-color:rgba(255,240,215,.1)!important;box-shadow:0 2px 8px rgba(0,0,0,.35),0 14px 40px rgba(0,0,0,.6)!important}
+:root[data-g="1"] :is(#bar,#back)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+:root[data-g="1"][data-t=night] :is(#bar,#back)::after{box-shadow:inset 0 1px 0 rgba(255,240,215,.06)}
 :root[data-g="1"] :is(#bar:not(.pick),#back)::before{background:color-mix(in srgb,var(--gt) 64%,transparent)}
 #bar,#bar.pick{border-radius:var(--br)!important}#back{border-radius:22px!important}:root[data-g="1"] #bar::before{clip-path:inset(48px round calc(var(--br) - 1px))}:root[data-g="1"] #back::before{clip-path:inset(48px round 21px)}:root[data-g="1"] #bar::after{border-radius:calc(var(--br) - 1px)}:root[data-g="1"] #back::after{border-radius:21px}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -218,7 +218,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .foot1 .bkup{margin-bottom:16px}
 /* sliding through chapters: the same reference as the page header, on glass, with a line to show where you are */
 #big{display:block;padding:0;background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-#big .scr{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px*var(--ub));width:min(384px,calc(100% - 24px));padding:22px 24px 16px;border-radius:28px;background:var(--card);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);box-shadow:0 1px 3px rgba(30,20,8,.12),0 18px 44px rgba(30,20,8,.24);transform:translate(-50%,16px) scale(.97);transition:transform .35s var(--e)}
+#big .scr{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px*var(--ub));width:min(384px,calc(100% - 24px));padding:22px 24px 16px;border-radius:28px;background:var(--card);border:1px solid color-mix(in srgb,var(--fg) 7%,transparent);box-shadow:0 2px 8px rgba(30,20,8,.06),0 12px 36px rgba(30,20,8,.16);transform:translate(-50%,16px) scale(.97);transition:transform .35s var(--e)}
 #big.up .scr{transform:translate(-50%,0)}
 #big p{margin:0 0 18px;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 .24em;font:700 42px/1.1 DM,sans-serif;letter-spacing:-.035em}
 #big p b{font:inherit;letter-spacing:inherit;text-indent:0;color:var(--fg)}#big p span{font:inherit;color:var(--accent);font-variant-numeric:tabular-nums lining-nums}
