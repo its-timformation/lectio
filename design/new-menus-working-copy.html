@@ -202,6 +202,33 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .pl .late{margin:8px 0 0;font-size:calc(15px*var(--us));color:var(--muted)}
 .pg{overflow-x:hidden}.in{overflow-x:clip}.v .vb.sr{width:0;margin:0}
 .pl div{flex-wrap:wrap}.pl div button{white-space:nowrap;padding:0 16px}
+/* the bar floats: a crisp edge, a lit rim and a real shadow */
+:root[data-g="1"] :is(#bar,#back){border:1px solid color-mix(in srgb,var(--fg) 20%,transparent)!important;box-shadow:0 1px 3px rgba(30,20,8,.14),0 6px 14px rgba(30,20,8,.12),0 18px 44px rgba(30,20,8,.24)!important}
+:root[data-g="1"][data-t=night] :is(#bar,#back){border-color:rgba(255,240,215,.26)!important;box-shadow:0 2px 6px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.75)!important}
+:root[data-g="1"] :is(#bar,#back)::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.85),inset 0 0 0 1px rgba(255,255,255,.4)}
+:root[data-g="1"][data-t=night] :is(#bar,#back)::after{box-shadow:inset 0 1px 0 rgba(255,240,215,.16)}
+:root[data-g="1"] :is(#bar:not(.pick),#back)::before{background:color-mix(in srgb,var(--gt) 64%,transparent)}
+#bar,#bar.pick{border-radius:var(--br)!important}#back{border-radius:22px!important}:root[data-g="1"] #bar::before{clip-path:inset(48px round calc(var(--br) - 1px))}:root[data-g="1"] #back::before{clip-path:inset(48px round 21px)}:root[data-g="1"] #bar::after{border-radius:calc(var(--br) - 1px)}:root[data-g="1"] #back::after{border-radius:21px}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.sz{touch-action:pan-y;gap:4px}.sz button{flex:none;width:44px;height:44px;border-radius:50%;font-weight:600;font-size:15px}.sz button+*{}.sz button:last-child{font-size:25px}@media(pointer:coarse){#size{pointer-events:none}}
+.snug #hand{cursor:default}
+/* the menu's footer keeps its place at the bottom */
+.pane.foot1{min-height:100%;display:flex;flex-direction:column;padding-bottom:0}.foot1>*{flex:none}
+.foot1 .end{position:sticky;bottom:0;z-index:1;margin:auto -20px 0;padding:4px 24px 8px;justify-content:space-between;border-top:1px solid var(--line);background:var(--card)}
+.foot1 .bkup{margin-bottom:16px}
+/* sliding through chapters: the same reference as the page header, on glass, with a line to show where you are */
+#big{display:block;padding:0;background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+#big .scr{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px*var(--ub));width:min(384px,calc(100% - 24px));padding:22px 24px 16px;border-radius:28px;background:var(--card);border:1px solid color-mix(in srgb,var(--fg) 14%,transparent);box-shadow:0 1px 3px rgba(30,20,8,.12),0 18px 44px rgba(30,20,8,.24);transform:translate(-50%,16px) scale(.97);transition:transform .35s var(--e)}
+#big.up .scr{transform:translate(-50%,0)}
+#big p{margin:0 0 18px;display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:0 .24em;font:700 42px/1.1 DM,sans-serif;letter-spacing:-.035em}
+#big p b{font:inherit;letter-spacing:inherit;text-indent:0;color:var(--fg)}#big p span{font:inherit;color:var(--accent);font-variant-numeric:tabular-nums lining-nums}
+#big i{display:block;position:relative;height:12px;margin:0 7px}
+#big i::after{content:"";position:absolute;top:0;bottom:0;left:calc(-50%/var(--k));right:calc(-50%/var(--k));background:radial-gradient(circle,color-mix(in srgb,var(--fg) 34%,transparent) 1.7px,transparent 2.2px) 0 50%/calc(100%/(var(--k) + 1)) 100%}
+#big i::before{content:"";position:absolute;left:0;top:5px;height:2px;width:calc(var(--f)*100%);border-radius:2px;background:var(--accent);transition:width .12s linear}
+#big.many i::after{display:none}#big u{z-index:1}#big.lg p{font-size:30px}
+#big.many i{background:linear-gradient(var(--line),var(--line)) 0 50%/100% 2px no-repeat}
+#big u{position:absolute;top:-2px;left:calc(var(--f)*100%);width:16px;height:16px;margin-left:-8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--card);transition:left .12s linear}
+#big small{display:flex;justify-content:space-between;margin-top:8px;font-size:14px;color:var(--muted)}#big em{font-style:normal;min-width:14px;text-align:center}
 .li.bkup{margin-top:10px;padding:0 16px;font-weight:600;font-size:calc(16px*var(--us));border-radius:20px;background:color-mix(in srgb,var(--fg) 4.5%,transparent)}
 .say2{font-size:calc(16px*var(--us));line-height:1.55;margin:4px 4px 16px;color:var(--muted)}
 .trow{display:flex;align-items:center}.trow .tr{flex:1}.star{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}.star[aria-pressed=true]{color:var(--accent)}.star[aria-pressed=true] svg{fill:currentColor}
@@ -271,7 +298,7 @@ sup{font-size:max(13px,.62em);line-height:0;color:var(--accent);padding-right:.2
 .v{transition:background-color .3s,color .3s}.focus .v:not(.sel),.focus .h{color:color-mix(in srgb,var(--fg) 52%,var(--bg))}
 .ch{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.ch button{min-height:calc(44px*var(--us));padding:0 16px;border-radius:22px;border:1px solid var(--line);font-size:calc(17px*var(--us))}.ch .q{border-color:transparent;color:var(--muted)}
 </style>
-<div id="big" aria-hidden="true"><b></b><span></span></div>
+<div id="big" aria-hidden="true"><div class="scr"><p><b></b> <span></span></p><i><u></u></i><small><em>1</em><em></em></small></div></div>
 <button id="back" class="p"></button>
 <nav id="bar" aria-label="Bible">
  <div id="nav">
@@ -484,7 +511,7 @@ addEventListener('resize',()=>{finish();place(0)});
 /* the bar steps aside while reading */
 const bar=on=>{on=on||L.on;$('bar').classList.toggle('off',!on);run=0};
 stage.addEventListener('scroll',e=>{const s=e.target;if(s!==pg[1])return;if(s.scrollLeft)s.scrollLeft=0;const y=s.scrollTop,d=y-last;last=y;prog();if(sel.size)return;
- if(y<30||y+s.clientHeight>s.scrollHeight-70)return bar(1);run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>36){bar(0);way(null)}else if(run<-14)bar(1)},true);
+ if(y<30||y+s.clientHeight>s.scrollHeight-70)return bar(1);run=Math.sign(d)===Math.sign(run)?run+d:d;if(run>innerHeight*.5){bar(0);way(null)}else if(run<-14)bar(1)},true);
 let mark;stage.addEventListener('scroll',e=>{if(e.target!==pg[1])return;clearTimeout(mark);mark=setTimeout(()=>{const f=[...pg[1].querySelectorAll('.v')].find(x=>x.getBoundingClientRect().bottom>100);put('spot',{b:at.b,c:at.c,v:pg[1].scrollTop>60&&f?+f.dataset.v:1})},300)},true);
 $('bar').addEventListener('focusin',()=>bar(1));
 
@@ -569,7 +596,7 @@ const V={
  chapters:{t:b=>B[b].n,w:b=>stack.length>1?'':'<button class="w p" data-push="books">All books</button>',h:chap},
  books:{t:()=>'Books',tall:1,cls:'books',h:()=>{const l=been.filter(x=>x.b!==at.b||x.c!==at.c).slice(0,5);return(l.length?`<div class="lately"><span>Recent</span>${l.map(x=>`<button class="p" data-go="${x.b}:${x.c}">${label(x)}</button>`).join('')}</div>`:'')+`<div class="seg sl" style="--n:2;--i:${+half}"><button data-half="0" aria-pressed="${!half}">Old Testament</button><button data-half="1" aria-pressed="${half}">New Testament</button></div><div class="pager">`+KINDS.map(g=>'<div class="bpg">'+g.map(([n,x,y])=>`<h3>${n}</h3><div class="bk">`+B.slice(x,y+1).map((b,i)=>`<button class="p" data-book="${x+i}"${x+i===at.b?' aria-current="true"':''}${b.c>1?' aria-expanded="false"':''}>${b.n}<em aria-label="${b.c} chapter${b.c>1?'s':''}">${b.c}</em></button>`).join('')+'</div>').join('')+'</div>').join('')+'</div>'}},
  search:{t:()=>'Search',tall:1,h:()=>'<div class="stick"><label class="sr" for="q">Words or a place in the Bible</label><input id="q" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Words, or a place like John 3:16"></div><div id="out">'+rest()+'</div>'},
- menu:{t:()=>'<span class="logo"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M22.1 4L9 4A5 5 0 0 0 4 9L4 39A5 5 0 0 0 9 44L22.1 44Z"/><path d="M25.9 4L39 4A5 5 0 0 1 44 9L44 44L34.95 35.5L25.9 44Z"/></svg>Bible</span>',h:()=>{const last=f=>saves.filter(f).sort((x,y)=>(y.t||0)-(x.t||0)||saves.indexOf(y)-saves.indexOf(x)),sv=last(e=>e.v.length),nt=last(e=>e.n),I=d=>`<svg aria-hidden="true" viewBox="0 0 24 24">${d}</svg>`;
+ menu:{high:1,cls:'foot1',t:()=>'<span class="logo"><svg aria-hidden="true" viewBox="0 0 48 48"><path d="M22.1 4L9 4A5 5 0 0 0 4 9L4 39A5 5 0 0 0 9 44L22.1 44Z"/><path d="M25.9 4L39 4A5 5 0 0 1 44 9L44 44L34.95 35.5L25.9 44Z"/></svg>Bible</span>',h:()=>{const last=f=>saves.filter(f).sort((x,y)=>(y.t||0)-(x.t||0)||saves.indexOf(y)-saves.indexOf(x)),sv=last(e=>e.v.length),nt=last(e=>e.n),I=d=>`<svg aria-hidden="true" viewBox="0 0 24 24">${d}</svg>`;
   const act=(a,i,n,c='')=>`<button class="p ${c}" ${a}><i>${i}</i>${n}</button>`,card=(k,n,a,s,none)=>`<button class="card" data-push="${k}"><b>${n}<em>${a.length||''}</em></b>${a[0]?`<small>${refs(a[0].v,a[0])}</small><span${k==='saved'&&a[0].h?` data-h="${a[0].h}"`:''}>${esc(s(a[0]))}</span>`:`<span style="margin-top:auto;-webkit-line-clamp:3">${none}</span>`}</button>`;
   let day=PL.filter(p=>plans[p.k]).map(p=>{const q=due(p);return q.end?`<button class="card" data-push="plans" style="margin-bottom:10px"><b>${p.n}<em>Finished</em></b><span>Well done. Tap to start again or choose another</span></button>`:`<div class="card today"><button class="a" data-push="plans" aria-label="Reading plans. ${q.n}, day ${q.day} of ${p.d}"><div class="ring" style="--d:${q.done/p.d*100}%"><span>${q.day}</span></div><div><p>${q.n}</p><u>${q.late>0?'Pick up where you left off':'Day '+q.day+' of '+p.d}</u></div></button><button class="r" data-go="${q.a.b}:${q.a.c}" aria-label="Read ${q.n}">Read</button></div>`}).join('');
   if(!day)day=`<button class="card" data-push="plans" style="margin-bottom:10px"><b>Start a reading plan<em>${GO}</em></b><span>A few chapters a day, at your pace</span></button>`;
@@ -596,7 +623,7 @@ const V={
   const one=m==='one',top='WEB BSB ASV'.split(' '),rank=t=>{const i=top.indexOf(t.a.toUpperCase());return i<0?99:i},A=allT().filter(t=>one||t.s!==T).sort((x,y)=>rank(x)-rank(y)||x.n.localeCompare(y.n)),row=t=>{const on=stars.includes(t.s);return `<div class="trow"><button class="tr p${one?'':' m'}" data-tr="${esc(t.s)}" aria-pressed="${one?t.s===T:cmp.includes(t.s)}"><b>${esc(t.a)}</b><span>${esc(t.n)}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button><button class="star p" data-star="${esc(t.s)}" aria-pressed="${on}" aria-label="Star ${esc(t.n)}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.300 5.900.9-4.250 4.100 1 5.800L12 16.900l-5.250 2.700 1-5.800L3.500 9.700l5.900-.9z"/></svg></button></div>`};
   const F=A.filter(t=>stars.includes(t.s)).sort((x,y)=>stars.indexOf(x.s)-stars.indexOf(y.s)),A2=A.filter(t=>!stars.includes(t.s)),M=A2.filter(t=>rank(t)<99);return(F.length?'<p class="lab">Starred</p>'+F.map(row).join(''):'')+(M.length?'<p class="lab">Most read</p>':'')+M.map(row).join('')+'<p class="hint">The ESV, NIV, KJV and the rest are here on the live site.</p>'+A2.filter(t=>rank(t)>98).map(row).join('')+(more.length||!KEY.ab?'':V.trans.bad?'<p class="hint">More translations need an internet connection.</p>':'<p class="hint">Finding more translations…</p>')}},
  aids:{t:()=>'Display',low:1,h:()=>{const seg=(n,k,o)=>`<p class="lab" id="l-${k}">${n}</p><div class="seg s sl" style="--n:${o.length};--i:${o.findIndex(x=>x[0]===look[k])}" role="group" aria-labelledby="l-${k}">${o.map(([v,t])=>`<button data-set="${k}:${v}" aria-pressed="${look[k]===v}">${t}</button>`).join('')}</div>`,sw=(n,k)=>`<button class="li" role="switch" aria-checked="${look[k]}" data-flip="${k}">${n}<span class="tg"></span></button>`;
-  return '<div class="th">'+[['paper','White','#fff','#191919'],['sepia','Sepia','#F4E9D0','#251505'],['night','Night','#1A1612','#E8E0D0'],['auto','Auto','var(--sub)','var(--fg)']].map(([k,n,b,f])=>`<button data-theme="${k}" aria-pressed="${look.t===k}" style="background:${b};color:${f}">${k==='auto'?'<svg aria-hidden="true" viewBox="0 0 24 24" style="height:26px"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Auto':`<i aria-hidden="true">Aa</i>${n}`}</button>`).join('')+`</div><div class="sz"><span aria-hidden="true">A</span><input type="range" id="size" aria-label="Text size" min="16" max="28" step="1" value="${look.s}"><span aria-hidden="true">A</span></div>`+seg('Font','f',[['Body','Serif'],['Lora','Lora'],['Georgia','Georgia'],['Lexend','Lexend']])+sw('Verse numbers','n')+sw('Large first letter','d')+sw('Each verse on its own line','vl')+sw('Bold the start of each word','bi')+sw('Stronger contrast','hc')+seg('Menu and button size','ui',[['auto','As device'],['1.25','Large'],['1.5','Larger']])+seg('Line spacing','lh',[['tight','Tight'],['normal','Normal'],['loose','Loose']])+seg('Letter spacing','ls',[['normal','Normal'],['wide','Wide'],['wider','Wider']])+seg('Paragraph spacing','ps',[['compact','Small'],['normal','Normal'],['spacious','Large']])+seg('Line up','al',[['justify','Both sides'],['left','Left']])+seg('Page width','w',[['narrow','Narrow'],['normal','Normal'],['wide','Wide']])}},
+  return '<div class="th">'+[['paper','White','#fff','#191919'],['sepia','Sepia','#F4E9D0','#251505'],['night','Night','#1A1612','#E8E0D0'],['auto','Auto','var(--sub)','var(--fg)']].map(([k,n,b,f])=>`<button data-theme="${k}" aria-pressed="${look.t===k}" style="background:${b};color:${f}">${k==='auto'?'<svg aria-hidden="true" viewBox="0 0 24 24" style="height:26px"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>Auto':`<i aria-hidden="true">Aa</i>${n}`}</button>`).join('')+`</div><div class="sz"><button data-sz="-1" aria-label="Smaller text">A</button><input type="range" id="size" aria-label="Text size" min="16" max="28" step="1" value="${look.s}"><button data-sz="1" aria-label="Bigger text">A</button></div>`+seg('Font','f',[['Body','Serif'],['Lora','Lora'],['Georgia','Georgia'],['Lexend','Lexend']])+sw('Verse numbers','n')+sw('Large first letter','d')+sw('Each verse on its own line','vl')+sw('Bold the start of each word','bi')+sw('Stronger contrast','hc')+seg('Menu and button size','ui',[['auto','As device'],['1.25','Large'],['1.5','Larger']])+seg('Line spacing','lh',[['tight','Tight'],['normal','Normal'],['loose','Loose']])+seg('Letter spacing','ls',[['normal','Normal'],['wide','Wide'],['wider','Wider']])+seg('Paragraph spacing','ps',[['compact','Small'],['normal','Normal'],['spacious','Large']])+seg('Line up','al',[['justify','Both sides'],['left','Left']])+seg('Page width','w',[['narrow','Narrow'],['normal','Normal'],['wide','Wide']])}},
  plans:{t:()=>'Reading plans',h:()=>[...PL].sort((a,b)=>!!plans[b.k]-!!plans[a.k]).map(p=>{const s=plans[p.k];if(!s)return`<div class="pl"><p>${p.n}</p><div><button class="p" data-start="${p.k}">Start</button></div></div>`;const q=due(p);
   if(q.end)return`<div class="pl"><p>${p.n}</p><small>Finished. Well done.</small><i style="--w:100%"></i><div><button class="p" data-start="${p.k}">Start again</button><button class="q p" data-stop="${p.k}">Remove</button></div></div>`;
   const prev=q.done?due(p,q.done):null;return`<div class="pl"><p>${p.n}</p><small>${q.done} of ${p.d} days done</small><i style="--w:${q.done/p.d*100}%"></i>${prev?`<button class="day" data-untick="${p.k}" aria-pressed="true">${TICK}<span>Day ${q.done}: ${prev.n}</span></button>`:''}<button class="day" data-tick="${p.k}" aria-pressed="false">${TICK}<span>Day ${q.day}: ${q.n}</span></button>${q.late>0?`<p class="late">The calendar is ${q.late} day${q.late>1?'s':''} ahead. No rush, carry on from here.</p>`:''}<div><button class="p" data-go="${q.a.b}:${q.a.c}">Read ${label(q.a)}</button>${q.late>0?`<button class="p" data-skip="${p.k}">Skip to today</button>`:''}<button class="q p" data-stop="${p.k}">Stop</button></div></div>`}).join('')},
@@ -609,9 +636,11 @@ const tall1=()=>{const n=$('nx');if(n){n.style.height='auto';n.style.height=Math
 const pen=()=>{const n=$('nx');if(!n)return;tall1();grow(true);n.focus({preventScroll:true});n.setSelectionRange(n.value.length,n.value.length)};
 let full=false;
 const most=()=>innerHeight-gr0().offsetHeight-10,gr0=()=>$('grip');
-const rest0=()=>{const s=stack.at(-1),m=innerHeight*(V[s.k].tall?.86:V[s.k].low?.5:.72)-gr0().offsetHeight;if(V[s.k].tall)return m;const h=panes.style.height;panes.style.height='auto';const n=s.e.scrollHeight;panes.style.height=h;return Math.min(m,n)};
-const fit=()=>{if(!stack.length)return;panes.style.height=(full?most():rest0())+'px'};
-const grow=on=>{full=on;sh.classList.toggle('full',on);$('hand').setAttribute('aria-label',on?'Make this panel smaller':'Make this panel bigger');fit()};
+const allOf=()=>{const s=stack.at(-1),h=panes.style.height;panes.style.height='auto';const n=s.e.scrollHeight;panes.style.height=h;return n};
+const rest0=()=>{const v=V[stack.at(-1).k],m=innerHeight*(v.tall?.86:v.low?.5:v.high?.84:.72)-gr0().offsetHeight;return v.tall?m:Math.min(m,allOf())};
+const topmost=()=>{const s=stack.at(-1);return V[s.k].tall||s.k==='note'&&writing?most():Math.min(most(),Math.max(rest0(),allOf()))},more1=()=>topmost()>rest0()+3;
+const fit=()=>{if(!stack.length)return;const m=more1();if(!m&&full){full=false;sh.classList.remove('full')}sh.classList.toggle('snug',!m);$('hand').setAttribute('aria-label',m?full?'Make this panel smaller':'Make this panel bigger':'Close this panel');panes.style.height=(full?topmost():rest0())+'px'};
+const grow=on=>{full=on;sh.classList.toggle('full',on);fit()};
 function pane(k,a,cls){const e=document.createElement('div');e.className='pane '+cls+(V[k].cls?' '+V[k].cls:'');e.innerHTML=V[k].h(a);panes.append(e);stack.push({k,a,e});return e}
 const note=()=>stack.at(-1).a;
 function redraw(k){const s=stack.at(-1);if(s?.k===k){s.e.innerHTML=V[k].h(s.a);fit()}}
@@ -635,6 +664,7 @@ sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  else if(d.half){flip(d.half==='1',1)}
  else if(d.go){const[b,c,v0]=d.go.split(':').map(Number),v=d.id?saves[+d.id].v:v0;if(stack.at(-1).k==='search')keep($('q').value);back=null;hide();go({b,c},v)}
  else if(d.theme){look.t=d.theme;style();t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+ else if(d.sz){look.s=Math.max(16,Math.min(28,look.s+ +d.sz));$('size').value=look.s;style()}
  else if(d.star){const on=!stars.includes(d.star);stars=on?[...stars,d.star]:stars.filter(x=>x!==d.star);put('stars',stars);if(on&&!cmp.includes(d.star)){cmp=[...cmp,d.star];put('cmp',cmp)}redraw('trans');[...sh.querySelectorAll('[data-star]')].find(b=>b.dataset.star===d.star)?.focus({preventScroll:true})}
  else if(d.tick||d.untick){const k=d.tick||d.untick;plans[k].n+=d.tick?1:-1;just=null;put('plans',plans);redraw('plans');pg.forEach(ticks)}else if(d.skip){plans[d.skip].n=Math.max(0,today()-plans[d.skip].s);put('plans',plans);redraw('plans');pg.forEach(ticks)}
  else if('rate'in d){L.rate=+d.rate;put('rate',L.rate);const w=L.play;redraw('voice');if(w)read();else face()}
@@ -652,24 +682,28 @@ sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
 sh.addEventListener('input',e=>{if(e.target.id==='size'){look.s=+e.target.value;style()}if(e.target.id==='nx'){const e1=stack.at(-1).a;e1.n=e.target.value.trim();e1.t=Date.now();put('saves',saves);tall1()}if(e.target.id==='q'){clearTimeout(qt);qt=setTimeout(()=>{cap=60;look4()},far()?500:140)}});
 sh.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'){e.preventDefault();clearTimeout(qt);cap=60;look4();const f=$('out').querySelector('[data-to]');if(f)f.click();else{keep(e.target.value);e.target.blur()}}
  if(e.key==='Tab'){const f=[...sh.querySelectorAll('button,input,textarea')].filter(x=>!x.closest('[inert]')&&!x.disabled),a=f[0],z=f.at(-1);if(e.shiftKey&&(document.activeElement===a||document.activeElement===sh)){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+let sz0=null;
+sh.addEventListener('pointerdown',e=>{const q=e.target.closest('.sz');if(!q||e.pointerType==='mouse'||e.target.closest('button'))return;const i=$('size');sz0={x:e.clientX,y:e.clientY,s:+i.value,w:i.offsetWidth-28,i,q}});
+sh.addEventListener('pointermove',e=>{const k=sz0;if(!k)return;const dx=e.clientX-k.x;if(!k.on){if(Math.abs(e.clientY-k.y)>8&&Math.abs(e.clientY-k.y)>Math.abs(dx)){sz0=null;return}if(Math.abs(dx)<8)return;k.on=true;k.x=e.clientX;try{k.q.setPointerCapture(e.pointerId)}catch{}return}const n=Math.max(16,Math.min(28,Math.round(k.s+(e.clientX-k.x)/k.w*12)));if(n!==look.s){k.i.value=look.s=n;style()}});
+['pointerup','pointercancel'].forEach(n=>sh.addEventListener(n,()=>sz0=null));
 /* pull it down to close */
 /* one finger, three places: closed, resting, tall */
 let s0=null;const gr=$('grip');
-const hold=y=>({y,ly:y,t:performance.now(),v:0,d:0,h:panes.offsetHeight,base:rest0()});
+const hold=y=>({y,ly:y,t:performance.now(),v:0,d:0,h:panes.offsetHeight,base:rest0(),top:topmost()});
 const lift=on=>{sh.classList.toggle('drag',on);shade.classList.toggle('drag',on)};
 function pull(k,y){const now=performance.now(),dt=now-k.t;if(dt>0){k.v=.5*k.v+.5*(y-k.ly)/dt;k.ly=y;k.t=now}k.d=y-k.y;
- const h=k.h-k.d,top=most(),low=Math.min(k.base,k.h);panes.style.height=Math.max(low,h>top?top+(h-top)*.12:h)+'px';k.down=Math.max(0,low-h);
+ const h=k.h-k.d,top=k.top,low=Math.min(k.base,k.h);panes.style.height=Math.max(low,h>top?top+(h-top)*.12:h)+'px';k.down=Math.max(0,low-h);
  sh.style.transform=`translate(-50%,${k.down}px)`;shade.style.opacity=1-k.down/sh.offsetHeight}
 function loose(k,ok){lift(false);settled=performance.now();if(performance.now()-k.t>90)k.v=0;
  if(ok&&k.down&&(k.down>sh.offsetHeight*.3||k.v>.5))return hide();
  sh.style.transform='';shade.style.opacity='';if(!ok)return grow(full);
- if(Math.abs(k.d)<6)return k.tap?grow(!full):grow(full);
+ if(Math.abs(k.d)<6)return k.tap?more1()?grow(!full):hide():grow(full);
  if(k.down)return grow(false);
- const h=panes.offsetHeight;grow(k.v<-.35?true:k.v>.35?false:h>(k.base+most())/2)}
+ const h=panes.offsetHeight;grow(k.v<-.35?true:k.v>.35?false:h>(k.base+k.top)/2)}
 gr.addEventListener('pointerdown',e=>{const b=e.target.closest('button');s0=hold(e.clientY);s0.tap=b?.id==='hand';s0.wait=b&&!s0.tap;if(!s0.wait){gr.setPointerCapture(e.pointerId);lift(true)}});
 gr.addEventListener('pointermove',e=>{if(!s0)return;if(s0.wait){if(Math.abs(e.clientY-s0.y)<9)return;s0.wait=false;gr.setPointerCapture(e.pointerId);lift(true)}pull(s0,e.clientY)});
 ['pointerup','pointercancel'].forEach(n=>gr.addEventListener(n,e=>{if(!s0)return;const k=s0;s0=null;if(!k.wait)loose(k,n==='pointerup')}));
-$('hand').addEventListener('click',e=>{if(e.detail===0)grow(!full)});
+$('hand').addEventListener('click',e=>{if(e.detail===0)more1()?grow(!full):hide()});
 
 /* search */
 let qt,cap=60,scope='all',idx={},warmed;
@@ -710,8 +744,8 @@ function style(){{const k=Math.max(1,Math.min(1.6,look.ui==='auto'?asks():+look.
 /* slide along the chapter name to run through the book */
 let sc=null,slid=false,taps=0,tt;const A=$('at'),big=$('big');
 A.addEventListener('pointerdown',e=>{slid=false;finish();sc={x:e.clientX,c:at.c,n:at.c,on:false}});
-A.addEventListener('pointermove',e=>{if(!sc)return;const n=B[at.b].c,dx=e.clientX-sc.x;if(!sc.on){if(Math.abs(dx)<9||n===1)return;sc.on=slid=true;sc.x=e.clientX;put('knows',1);try{A.setPointerCapture(e.pointerId)}catch{}clear();way(null);A.classList.add('slide');big.firstChild.textContent=B[at.b].n;big.classList.add('up')}
- const px=Math.max(2.4,Math.min(20,250/n));sc.n=Math.max(1,Math.min(n,sc.c+Math.round((e.clientX-sc.x)/px)));big.lastChild.textContent=sc.n;A.firstChild.textContent=label({b:at.b,c:sc.n})});
+A.addEventListener('pointermove',e=>{if(!sc)return;const n=B[at.b].c,dx=e.clientX-sc.x;if(!sc.on){if(Math.abs(dx)<9||n===1)return;sc.on=slid=true;sc.x=e.clientX;put('knows',1);try{A.setPointerCapture(e.pointerId)}catch{}clear();way(null);A.classList.add('slide');big.querySelector('b').textContent=label(at).replace(/ \d+$/,'');big.querySelector('em+em').textContent=n;big.style.setProperty('--k',n-1);big.classList.toggle('many',n>40);big.classList.toggle('lg',B[at.b].n.length>11);sc.was=0;big.classList.add('up')}
+ const px=Math.max(2.4,Math.min(20,250/n));sc.n=Math.max(1,Math.min(n,sc.c+Math.round((e.clientX-sc.x)/px)));if(sc.n!==sc.was){big.querySelector('span').textContent=sc.n;big.style.setProperty('--f',(sc.n-1)/(n-1));if(sc.was)try{navigator.vibrate?.(4)}catch{}sc.was=sc.n}A.firstChild.textContent=label({b:at.b,c:sc.n})});
 const let4=e=>{if(!sc)return;const k=sc;sc=null;if(!k.on)return;A.classList.remove('slide');big.classList.remove('up');if(e.type==='pointerup'&&k.n!==at.c)go({b:at.b,c:k.n});else title(0)};
 A.addEventListener('pointerup',let4);A.addEventListener('pointercancel',let4);
 A.onclick=()=>{if(slid){slid=false;return}show('books')};
