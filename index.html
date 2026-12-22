@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Lectio</title>
-<meta name="description" content="A beautiful, distraction-free Bible reader">
+<title>Honest Bible</title>
+<meta name="description" content="Honest Bible: a quiet, distraction-free Bible reader, by Honest">
 <meta name="theme-color" content="#1A1612" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Lectio">
+<meta name="apple-mobile-web-app-title" content="Honest Bible">
+<meta name="application-name" content="Honest Bible">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" type="image/svg+xml" href="/icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,7 +65,12 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--serif);font-s
 .top-left{display:flex;align-items:center;justify-content:flex-start;min-width:0;}
 .top-mid{display:flex;align-items:center;justify-content:center;}
 .top-right{display:flex;align-items:center;justify-content:flex-end;gap:4px;}
-.top-wordmark{font-family:var(--display);font-weight:400;font-style:italic;font-size:1.15rem;letter-spacing:.04em;color:var(--hi);user-select:none;}
+.brand{display:flex;align-items:center;gap:8px;user-select:none;white-space:nowrap;}
+.brand-tile{width:30px;height:30px;border-radius:7px;background:#7D2E4E;color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.brand-tile svg{width:19px;height:19px;}
+.brand-text{display:flex;flex-direction:column;line-height:1.1;}
+.brand-name{font-family:var(--display);font-weight:600;font-size:1.05rem;color:var(--text);}
+.brand-by{font-family:var(--sans);font-size:.6rem;letter-spacing:.06em;color:var(--text-soft);}
 .top-wordmark-right{display:none;}
 .top-ref{display:flex;align-items:center;gap:5px;cursor:pointer;padding:0 10px;height:30px;border-radius:15px;border:1px solid var(--border);background:var(--bg-sub);transition:border-color .2s;user-select:none;min-width:0;max-width:100%;}
 .top-ref:hover{border-color:var(--text-muted);}
@@ -284,6 +291,8 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--serif);font-s
 .key-divider{border:none;border-top:1px solid var(--border);margin:24px 0;}
 
 /* ── Search overlay ── */
+.sr-more{display:flex;justify-content:center;padding:20px 16px;}
+.sr-more .sf-chip{min-height:44px;padding:0 20px;}
 .search-overlay{position:fixed;inset:0;z-index:90;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s;display:flex;flex-direction:column;}
 .search-overlay.open{opacity:1;pointer-events:auto;}
 .search-bar{padding:calc(14px + var(--sat)) 16px 10px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:8px;flex-shrink:0;background:var(--bg);}
@@ -394,7 +403,7 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--serif);font-s
   .comp-tab-strip{display:flex;}
   .top-hint{display:none;}
   .top-wordmark-centre{display:none;}
-  .top-wordmark-right{display:block;font-size:1rem;}
+  .top-wordmark-right{display:flex;}
   .top-mid{display:none;}
   .top-bar{grid-template-columns:1fr auto;}
   #planBtn,#searchBtn,#bookmarksBtn,#settingsToggle{display:none;}
@@ -426,7 +435,9 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--serif);font-s
 }
 @media(max-width:360px){
   .top-book{font-size:.7rem;letter-spacing:.12em;}
-  .top-wordmark{font-size:.9rem;}
+  .brand-name{font-size:.95rem;}
+  .top-right{padding-left:8px;}
+  .brand{gap:6px;}
 }
 </style>
 </head>
@@ -445,13 +456,13 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--serif);font-s
       <span class="top-trans-arrow">↓</span>
     </div>
   </div>
-  <div class="top-mid"><span class="top-wordmark top-wordmark-centre">Lectio</span></div>
+  <div class="top-mid"><span class="brand top-wordmark-centre"><span class="brand-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.1 7.1 4.6 3.5 5.1v13.1c3.6-.5 6.5 0 8.5 1.5 2-1.5 4.9-2 8.5-1.5V5.1C16.9 4.6 14 5.1 12 6.6Z"/><path d="M12 6.6v13.1"/><path d="M6.3 9.4h3M6.3 12.6h3M14.7 9.4h3M14.7 12.6h3" stroke-width="1.6" opacity="0.6"/></svg></span><span class="brand-text"><span class="brand-name">Honest Bible</span><span class="brand-by">by Honest</span></span></span></div>
   <div class="top-right">
     <a class="study-bible-link" href="https://study-bible.honest-resources.com" target="_blank" rel="noopener" title="Open Study Bible">
       <span>Study Bible</span>
       <em>↗</em>
     </a>
-    <span class="top-wordmark top-wordmark-right">Lectio</span>
+    <span class="brand top-wordmark-right"><span class="brand-tile" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.6C10 5.1 7.1 4.6 3.5 5.1v13.1c3.6-.5 6.5 0 8.5 1.5 2-1.5 4.9-2 8.5-1.5V5.1C16.9 4.6 14 5.1 12 6.6Z"/><path d="M12 6.6v13.1"/><path d="M6.3 9.4h3M6.3 12.6h3M14.7 9.4h3M14.7 12.6h3" stroke-width="1.6" opacity="0.6"/></svg></span><span class="brand-text"><span class="brand-name">Honest Bible</span><span class="brand-by">by Honest</span></span></span>
     <button class="icon-btn" id="planBtn" title="Reading Plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/></svg></button>
     <button class="icon-btn" id="searchBtn" title="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></button>
     <button class="icon-btn" id="bookmarksBtn" title="Bookmarks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></button>
@@ -621,8 +632,8 @@ html,body{background:var(--bg);color:var(--text);font-family:var(--serif);font-s
   <div class="modal-card wide">
     <div class="modal-title"><span>App Info &amp; Translation Keys</span><button class="modal-close" id="closeAppInfoModal">Close ×</button></div>
     <div class="modal-sec">
-      <div class="appinfo-row"><span>Version</span><span class="appinfo-val" id="appVersion">1.9.4</span></div>
-      <div class="appinfo-row"><span>Last updated</span><span class="appinfo-val" id="appDate">October 2026</span></div>
+      <div class="appinfo-row"><span>Version</span><span class="appinfo-val" id="appVersion">1.10.0</span></div>
+      <div class="appinfo-row"><span>Last updated</span><span class="appinfo-val" id="appDate">December 2026</span></div>
       <div class="appinfo-row"><span>Built with</span><span class="appinfo-val">bible-api.com · api.esv.org · rest.api.bible</span></div>
     </div>
     <div class="modal-sec">
@@ -1309,21 +1320,14 @@ const THEME_MAP={
   mission:['mission','witness','gospel','preach','proclaim','evangelise','evangelism'],
 };
 
+// What you typed is always searched first. A related word is only added
+// when the whole search is one of the theme words.
 function expandQuery(q){
   const lq=q.toLowerCase().trim();
-  // Check if query matches a theme key or any theme's keywords
-  for(const[theme,keywords]of Object.entries(THEME_MAP)){
-    if(lq===theme||keywords.includes(lq)){
-      return keywords;
-    }
+  if(Object.hasOwn(THEME_MAP,lq)){
+    const extra=THEME_MAP[lq].find(k=>k!==lq);
+    return extra?[q,extra]:[q];
   }
-  // Multi-word phrase: check if it contains a theme word
-  for(const[theme,keywords]of Object.entries(THEME_MAP)){
-    if(keywords.some(k=>lq.includes(k)||k.includes(lq))){
-      return keywords;
-    }
-  }
-  // No theme match — use as-is
   return[q];
 }
 
@@ -1363,6 +1367,9 @@ let searchRenderedCount=0;
 const SEARCH_BATCH=20;
 let searchTimer=null;
 
+let searchNextPage=null;
+let searchRun=0;
+
 function parseRef(refStr){
   if(!refStr)return null;
   const clean=refStr.replace(/\s*\([^)]+\)\s*$/,'').trim();
@@ -1377,19 +1384,42 @@ function parseRef(refStr){
   return null;
 }
 
-function detectReference(q){
-  // Check if query looks like a Bible reference
-  const sorted=[...ALL_BOOKS].sort((a,b)=>b[0].length-a[0].length);
-  for(const[name]of sorted){
-    const lname=name.toLowerCase();
-    const lq=q.toLowerCase().trim();
-    if(lq.startsWith(lname.slice(0,3))||lq.startsWith(lname)){
-      const parsed=parseRef(q);
-      if(parsed)return parsed;
-    }
-  }
-  return null;
+// Short forms people type that aren't simply the start of the book's name
+const BOOK_ALIASES={gn:'Genesis',ex:'Exodus',lv:'Leviticus',nm:'Numbers',dt:'Deuteronomy',jdg:'Judges',ps:'Psalms',psalm:'Psalms',pss:'Psalms',prv:'Proverbs',songofsongs:'Song of Solomon',sos:'Song of Solomon',mt:'Matthew',mk:'Mark',mrk:'Mark',lk:'Luke',jn:'John',jhn:'John',rm:'Romans',phil:'Philippians',php:'Philippians',phm:'Philemon',jas:'James','1jn':'1 John','2jn':'2 John','3jn':'3 John',rv:'Revelation',revelations:'Revelation'};
+
+function findBook(str){
+  const key=str.toLowerCase().replace(/[\s.]/g,'');
+  if(BOOK_ALIASES[key])return BOOK_ALIASES[key];
+  const norm=n=>n.toLowerCase().replace(/\s/g,'');
+  const exact=ALL_BOOKS.find(([n])=>norm(n)===key);
+  if(exact)return exact[0];
+  if(key.replace(/^[123]/,'').length<3)return null;
+  const start=ALL_BOOKS.find(([n])=>norm(n).startsWith(key));
+  return start?start[0]:null;
 }
+
+// "John 3:16", "psalm 23", "1 cor 13", "Jude 5"
+function detectReference(q){
+  const m=q.trim().match(/^([123]?\s*[a-z][a-z .]*?)\s*(\d+)(?:\s*[:.]\s*(\d+))?(?:\s*[-–]\s*\d+)?$/i);
+  if(!m)return null;
+  const book=findBook(m[1]);
+  if(!book)return null;
+  const chapters=ALL_BOOKS.find(b=>b[0]===book)[1];
+  let ch=parseInt(m[2]),v=m[3]?parseInt(m[3]):1;
+  if(chapters===1&&!m[3]){v=ch;ch=1;}
+  if(ch<1||ch>chapters)return null;
+  return{book,ch,v};
+}
+
+// ESV says "Psalm 23:1"; our book list says "Psalms"
+function fromEsvRef(ref){return(ref||'').replace(/^Psalm /,'Psalms ');}
+// API.Bible shortens names ("Heb. 3:2"), so build the reference from the verse id
+function fromOsisId(id){
+  const[code,ch,v]=(id||'').split('.');
+  const book=Object.keys(OSIS).find(n=>OSIS[n]===code);
+  return book?`${book} ${ch}:${v}`:null;
+}
+function displayRef(ref){return ref.replace(/^Psalms (\d+:)/,'Psalm $1');}
 
 function getBookFromRef(ref){
   const sorted=[...ALL_BOOKS].sort((a,b)=>b[0].length-a[0].length);
@@ -1399,11 +1429,11 @@ function getBookFromRef(ref){
 
 function highlightQuery(text,keywords){
   if(!keywords||!keywords.length||!text)return esc(text||'');
-  const escaped=keywords.map(w=>w.replace(/[-[\]{}()*+?.,\^$|#\s]/g,'\$&')).join('|');
-  try{
-    const re=new RegExp(`(${escaped})`,'gi');
-    return esc(text).replace(re,'<mark>$1</mark>');
-  }catch(e){return esc(text);}
+  const escaped=keywords.map(w=>w.trim().replace(/^["“]|["”]$/g,'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).filter(Boolean).join('|');
+  if(!escaped)return esc(text);
+  // Whole words only; split before escaping so entities are never marked
+  const re=new RegExp(`\\b(${escaped})\\b`,'gi');
+  return text.split(re).map((part,i)=>i%2?`<mark>${esc(part)}</mark>`:esc(part)).join('');
 }
 
 function buildFilterChips(items){
@@ -1462,12 +1492,15 @@ function renderItems(){
   if(!filtered.length){
     results.innerHTML=`<div class="sr-empty">No results${searchActiveFilter!=='all'?' in '+searchActiveFilter:''}</div>`;
     meta.style.display='none';
+    updateMoreButton(results);
     return;
   }
   
   // Update meta
   meta.style.display='flex';
-  metaCount.textContent=`${filtered.length} result${filtered.length!==1?'s':''}`;
+  metaCount.textContent=searchNextPage&&searchActiveFilter==='all'
+    ?`${filtered.length} results, more below`
+    :`${filtered.length} result${filtered.length!==1?'s':''}`;
   
   // Disconnect old observer
   if(searchObserver)searchObserver.disconnect();
@@ -1481,6 +1514,7 @@ function renderItems(){
     (filtered.length>SEARCH_BATCH?'<div class="sr-sentinel" id="srSentinel"></div>':'');
   
   wireResultClicks(results);
+  updateMoreButton(results);
   
   // Infinite scroll via IntersectionObserver
   if(filtered.length>SEARCH_BATCH){
@@ -1503,7 +1537,7 @@ function itemHTML(it,keywords){
   const ref=it.ref||'';
   const txt=it.text||'';
   return`<div class="sr-item" data-ref="${esc(ref)}">
-    <span class="sr-ref">${esc(ref)}</span>
+    <span class="sr-ref">${esc(displayRef(ref))}</span>
     <div class="sr-text">${highlightQuery(txt,keywords)}</div>
   </div>`;
 }
@@ -1513,108 +1547,127 @@ function wireResultClicks(container){
     el.dataset.wired='1';
     el.addEventListener('click',()=>{
       const p=parseRef(el.dataset.ref);
-      if(p){S.book=p.book;S.chapter=p.ch;closeAll();render(true);}
+      if(p){addRecentSearch(searchCurrentQuery);S.book=p.book;S.chapter=p.ch;closeAll();render(true);}
     });
   });
 }
 
+// One page of results for one term, from ESV or API.Bible
+async function searchPage(spec,term,page){
+  if(spec==='esv:esv'){
+    const r=await fetch(
+      `https://api.esv.org/v3/passage/search/?q=${encodeURIComponent(term)}&page-size=100&page=${page}`,
+      {headers:{Authorization:`Token ${S.esvApiKey}`}}
+    );
+    if(!r.ok)throw new Error(searchError(r.status));
+    const d=await r.json();
+    return{total:d.total_results||0,more:page<(d.total_pages||1),
+      items:(d.results||[]).map(x=>({ref:fromEsvRef(x.reference),text:x.content}))};
+  }
+  const r=await fetch(
+    `https://rest.api.bible/v1/bibles/${spec.slice(3)}/search?query=${encodeURIComponent(term)}&limit=100&offset=${(page-1)*100}&sort=relevance`,
+    {headers:{'api-key':S.apiKey}}
+  );
+  if(!r.ok)throw new Error(searchError(r.status));
+  const d=await r.json();
+  const total=d.data?.total||0;
+  return{total,more:page*100<total,
+    items:(d.data?.verses||[]).map(v=>({ref:fromOsisId(v.id),text:v.text}))};
+}
+
+function searchError(status){
+  return status===429?'Too many searches just now. Please wait a minute and try again.'
+    :`Search isn't working just now (error ${status}). Please try again later.`;
+}
+
+function addResults(items){
+  const seen=new Set(searchAllItems.map(i=>i.ref));
+  items.forEach(it=>{
+    const text=(it.text||'').replace(/<[^>]+>/g,'').trim();
+    if(!it.ref||!text||seen.has(it.ref))return;
+    seen.add(it.ref);
+    searchAllItems.push({ref:it.ref,text});
+  });
+}
+
+function updateMoreButton(container){
+  container.querySelector('.sr-more')?.remove();
+  if(!searchNextPage||searchActiveFilter!=='all')return;
+  const wrap=document.createElement('div');
+  wrap.className='sr-more';
+  wrap.innerHTML='<button type="button" class="sf-chip">Show more results</button>';
+  wrap.firstChild.addEventListener('click',async e=>{
+    const run=searchRun,{spec,term,page}=searchNextPage;
+    e.target.disabled=true;e.target.textContent='Loading…';
+    try{
+      const res=await searchPage(spec,term,page);
+      if(run!==searchRun)return;
+      addResults(res.items);
+      searchNextPage=res.more?{spec,term,page:page+1}:null;
+      const results=document.getElementById('searchResults'),top=results.scrollTop;
+      buildFilterChips(searchAllItems);renderItems();
+      // Keep the reader's place
+      while(searchRenderedCount<searchAllItems.length&&results.scrollHeight<top+results.clientHeight){
+        const next=searchAllItems.slice(searchRenderedCount,searchRenderedCount+SEARCH_BATCH);
+        searchRenderedCount+=next.length;
+        document.getElementById('srSentinel')?.insertAdjacentHTML('beforebegin',next.map(it=>itemHTML(it,expandQuery(searchCurrentQuery))).join(''));
+      }
+      wireResultClicks(results);results.scrollTop=top;
+    }catch(err){e.target.disabled=false;e.target.textContent=err.message;}
+  });
+  container.appendChild(wrap);
+}
+
+function resetSearchResults(){
+  searchRun++;
+  searchAllItems=[];searchNextPage=null;
+  searchActiveFilter='all';searchRenderedCount=0;
+  if(searchObserver){searchObserver.disconnect();searchObserver=null;}
+  document.getElementById('searchMeta').style.display='none';
+  document.getElementById('searchFilterBar').classList.remove('visible');
+}
+
 async function doSearch(query){
   if(!query||query.length<2)return;
+  resetSearchResults();
+  const run=searchRun;
   searchCurrentQuery=query;
-  searchActiveFilter='all';
-  searchRenderedCount=0;
-  if(searchObserver){searchObserver.disconnect();searchObserver=null;}
-  addRecentSearch(query);
-
-
   const resultsEl=document.getElementById('searchResults');
-  const meta=document.getElementById('searchMeta');
-  const filterBar=document.getElementById('searchFilterBar');
   resultsEl.innerHTML='<div class="sr-empty">Searching…</div>';
-  meta.style.display='none';
-  filterBar.classList.remove('visible');
 
-  // Pick best available search engine
+  // Search the chosen translation if it can be searched, otherwise ESV
   let spec=S.translation1;
   if(spec.startsWith('ba:')){
     if(S.esvApiKey)spec='esv:esv';
     else if(S.apiKey&&S.apiBibles.length){
       const niv=S.apiBibles.find(b=>/^NIV/i.test(b.abbreviation||''));
-      spec=niv?`ab:${niv.id}`:`ab:${S.apiBibles[0].id}`;
+      spec=`ab:${(niv||S.apiBibles[0]).id}`;
     }else{
       resultsEl.innerHTML='<div class="sr-empty">Search needs an ESV or API.Bible key.<br>Go to Settings → App Info to add one.</div>';
       return;
     }
   }
 
-  const[src,...rest]=spec.split(':');
-  const bibleId=rest.join(':');
-
-  // Get thematic keywords silently, but only use 2 extra max
-  const keywords=expandQuery(query);
-  const terms=keywords.length>1?keywords.slice(0,2):[query];
-
+  const[term,extra]=expandQuery(query);
   try{
-    const seen=new Set();
-    let items=[];
-
-    for(let i=0;i<terms.length;i++){
-      const term=terms[i];
-      if(i>0)await new Promise(r=>setTimeout(r,400)); // delay between requests
-
-      if(src==='esv'&&S.esvApiKey){
-        const r=await fetch(
-          `https://api.esv.org/v3/passage/search/?q=${encodeURIComponent(term)}&page-size=100`,
-          {headers:{Authorization:`Token ${S.esvApiKey}`}}
-        );
-        if(!r.ok){
-          if(i===0)throw new Error(`ESV API error ${r.status} — check your API key is valid for this domain`);
-          continue;
-        }
-        const d=await r.json();
-
-        (d.results||[]).forEach(res=>{
-          if(seen.has(res.reference))return;
-          seen.add(res.reference);
-          const text=(res.content||'').replace(/<[^>]+>/g,'').trim();
-          if(text)items.push({ref:res.reference,text});
-        });
-        searchTransLabel='ESV';
-
-      }else if(src==='ab'&&S.apiKey){
-        const r=await fetch(
-          `https://rest.api.bible/v1/bibles/${bibleId}/search?query=${encodeURIComponent(term)}&limit=100&sort=relevance`,
-          {headers:{'api-key':S.apiKey}}
-        );
-        if(!r.ok){
-          if(i===0)throw new Error(`Bible API error ${r.status} — check your API key`);
-          continue;
-        }
-        const d=await r.json();
-        (d.data?.verses||[]).forEach(v=>{
-          if(seen.has(v.reference))return;
-          seen.add(v.reference);
-          const text=(v.text||'').replace(/<[^>]+>/g,'').trim();
-          if(text)items.push({ref:v.reference,text});
-        });
-        searchTransLabel=translLabel(spec);
-
-      }else{
-        resultsEl.innerHTML='<div class="sr-empty">No search-capable translation found.<br>Add your API keys via Settings → App Info.</div>';
-        return;
-      }
+    const first=await searchPage(spec,term,1);
+    let related=null;
+    if(extra){
+      await new Promise(r=>setTimeout(r,400));
+      related=await searchPage(spec,extra,1).catch(()=>null);
     }
-
-    searchAllItems=items;
-
+    if(run!==searchRun)return;
+    addResults(first.items);
+    if(related)addResults(related.items);
+    searchNextPage=first.more?{spec,term,page:2}:null;
+    searchTransLabel=spec==='esv:esv'?'ESV':translLabel(spec);
     document.getElementById('searchMetaTrans').textContent=searchTransLabel;
-    buildFilterChips(items);
+    buildFilterChips(searchAllItems);
     renderItems();
-
   }catch(err){
+    if(run!==searchRun)return;
     console.error('Search error:',err);
     resultsEl.innerHTML=`<div class="sr-empty">${esc(err.message)}</div>`;
-    meta.style.display='none';
   }
 }
 
@@ -1854,33 +1907,6 @@ document.addEventListener('DOMContentLoaded',async()=>{
   // Service worker
   if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
 
-  // Apple-touch-icon: load Cormorant Garamond then draw
-  try{
-    const f=new FontFace('Cormorant Garamond','url(https://fonts.gstatic.com/s/cormorantgaramond/v22/co3YmX5slCNuHLi8bLeY9MK7whWMhyjYqXtK.woff2)',{style:'italic',weight:'400'});
-    f.load().then(font=>{
-      document.fonts.add(font);
-      const c=document.createElement('canvas');c.width=c.height=512;
-      const ctx=c.getContext('2d');
-      ctx.fillStyle='#FFFFFF';
-      ctx.beginPath();ctx.roundRect(0,0,512,512,72);ctx.fill();
-      ctx.fillStyle='#B8722E';
-      ctx.font='italic 360px "Cormorant Garamond",Georgia,serif';
-      ctx.textAlign='center';ctx.textBaseline='alphabetic';
-      ctx.fillText('L',248,360);
-      const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');
-      document.head.appendChild(l);
-    }).catch(()=>{
-      // Fallback with Georgia
-      const c=document.createElement('canvas');c.width=c.height=512;
-      const ctx=c.getContext('2d');
-      ctx.fillStyle='#FFFFFF';ctx.beginPath();ctx.roundRect(0,0,512,512,72);ctx.fill();
-      ctx.fillStyle='#B8722E';ctx.font='italic 420px Georgia,serif';
-      ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.fillText('L',248,390);
-      const l=document.createElement('link');l.rel='apple-touch-icon';l.href=c.toDataURL('image/png');
-      document.head.appendChild(l);
-    });
-  }catch(e){}
-
   document.getElementById('bookmarksBtn').classList.toggle('active',S.bookmarks.length>0);
 
   // Auto-load saved keys
@@ -1971,36 +1997,48 @@ document.addEventListener('DOMContentLoaded',async()=>{
   });
   document.getElementById('searchClose').addEventListener('click',()=>searchOverlay.classList.remove('open'));
   
+  function goToReference(ref){
+    addRecentSearch(searchInputEl.value.trim());
+    S.book=ref.book;S.chapter=ref.ch;closeAll();render(true);
+  }
   searchInputEl.addEventListener('input',e=>{
     clearTimeout(searchTimer);
     const q=e.target.value.trim();
     const recentWrap=document.getElementById('searchRecent');
     const refHint=document.getElementById('searchRefHint');
-    
+    const results=document.getElementById('searchResults');
+    resetSearchResults();
+    refHint.classList.remove('visible');
+
     if(!q){
-      document.getElementById('searchResults').innerHTML='<div class="sr-empty">Search the Bible by keyword,<br>phrase, or reference</div>';
-      document.getElementById('searchMeta').style.display='none';
-      document.getElementById('searchFilterBar').classList.remove('visible');
-      refHint.classList.remove('visible');
-      recentWrap.style.display='flex';
+      results.innerHTML='<div class="sr-empty">Search the Bible by keyword,<br>phrase, or reference</div>';
       renderRecentSearches();
       return;
     }
     recentWrap.style.display='none';
-    
-    // Reference detection
+
+    // A reference opens the passage; it isn't searched as words
     const ref=detectReference(q);
     if(ref){
       refHint.classList.add('visible');
-      document.getElementById('searchRefText').textContent=`${ref.book} ${ref.ch}${ref.v>1?':'+ref.v:''}`;
-      refHint.onclick=()=>{S.book=ref.book;S.chapter=ref.ch;closeAll();render(true);};
-    }else{
-      refHint.classList.remove('visible');
+      document.getElementById('searchRefText').textContent=displayRef(`${ref.book} ${ref.ch}${ref.v>1?':'+ref.v:''}`);
+      refHint.onclick=()=>goToReference(ref);
+      results.innerHTML='';
+      return;
     }
-    
-    if(q.length>=2)searchTimer=setTimeout(()=>doSearch(q),400);
+
+    if(q.length>=2)searchTimer=setTimeout(()=>doSearch(q),500);
   });
-  
+  searchInputEl.addEventListener('keydown',e=>{
+    if(e.key!=='Enter')return;
+    e.preventDefault();
+    clearTimeout(searchTimer);
+    const q=searchInputEl.value.trim();
+    const ref=detectReference(q);
+    if(ref){goToReference(ref);return;}
+    addRecentSearch(q);doSearch(q);
+  });
+
   // Keyboard search shortcut
   document.addEventListener('keydown',e=>{
     if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName))return;

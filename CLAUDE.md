@@ -1,7 +1,7 @@
-# Lectio — Bible Reader
+# Honest Bible (formerly Lectio)
 
 A single-page PWA Bible reader inspired by the Alabaster Bible aesthetic.
-Live at: **lectio.honest-resources.com**
+Live at: **bible.honest-resources.com**
 GitHub: **github.com/its-timformation/lectio**
 
 ## Related projects
@@ -67,7 +67,7 @@ Add a new entry to `PLAN_DEFS` and handle it in `buildPlanChapters()`.
 Add an entry to `THEME_MAP` — key is the theme word, value is array of related keywords.
 
 **Change the app icon**
-Edit `icon.svg` AND update the canvas drawing code in the bootstrap section to match.
+Edit `icon.svg` and regenerate the PNG icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`). Keep the `lectio-*` localStorage keys: renaming them would lose readers' bookmarks.
 
 **Bump the service worker cache** (forces all users to get fresh version)
 In `sw.js`, increment `CACHE_NAME` e.g. `lectio-v2` → `lectio-v3`.
@@ -86,7 +86,7 @@ Already baked into `CONFIG` at the top of `index.html`:
 - `esvKey` — from api.esv.org
 - `apiBibleKey` — from scripture.api.bible (rest.api.bible endpoint)
 
-Keys are domain-locked to `lectio.honest-resources.com`. Do not share the file publicly with keys visible.
+Keys are domain-locked to `bible.honest-resources.com`. Do not share the file publicly with keys visible.
 
 ## DO NOT break
 
@@ -100,7 +100,7 @@ Keys are domain-locked to `lectio.honest-resources.com`. Do not share the file p
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **1.7.0**
+Current version: **1.10.0**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`

@@ -1,4 +1,4 @@
-# Lectio — Project Handoff
+# Honest Bible (formerly Lectio) — Project Handoff
 
 Use this to start a fresh Claude conversation and continue where we left off.
 
@@ -44,7 +44,7 @@ Keys are domain-locked to `bible.honest-resources.com`. They return 403 from any
 
 ---
 
-## Current version: 1.8.2
+## Current version: 1.10.0 (renamed Honest Bible, wine open-book icon)
 
 ### Full version history
 
@@ -78,10 +78,7 @@ Keys are domain-locked to `bible.honest-resources.com`. They return 403 from any
 
 ## Current known issues
 
-1. **Search not working** — deployed v1.8.2 to show error messages in the UI. Next step: run a search on the live site and read the exact error message shown. Likely causes:
-   - ESV API key's allowed domain list doesn't include `bible.honest-resources.com`
-   - CORS issue from Cloudflare Pages domain
-   - API key expired
+1. **Search** (fixed in 1.9.5) — the APIs were fine; the app replaced what was typed with theme words ("eve" searched "faith"), didn't recognise "Psalm 23" or API.Bible's short book names, and showed "No results" for references.
 
 2. **SSL warning on lectio.honest-resources.com** — the live URL is `bible.honest-resources.com` (which works). `lectio.honest-resources.com` is not connected to Cloudflare Pages. User can either add it as a custom domain or just use `bible.honest-resources.com`.
 
