@@ -1,11 +1,11 @@
 {
-  "name": "Honest Bible",
-  "short_name": "Honest Bible",
-  "description": "A quiet, distraction-free Bible reader, by Honest.",
+  "name": "Bible",
+  "short_name": "Bible",
+  "description": "A quiet place to read the Bible, by Honest.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",
-  "theme_color": "#191919",
+  "theme_color": "#FFFFFF",
   "orientation": "portrait-primary",
   "categories": ["books", "lifestyle"],
   "icons": [

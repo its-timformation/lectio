@@ -1,3 +1,9 @@
+# Bible, by Honest: handoff
+
+**Version 2.0.0 (December 2026) replaced the app described below.** CLAUDE.md is the current guide; what follows is kept as the history of version 1.
+
+---
+
 # Honest Bible (formerly Lectio) — Project Handoff
 
 Use this to start a fresh Claude conversation and continue where we left off.

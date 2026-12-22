@@ -1,4 +1,4 @@
-# Honest Bible (formerly Lectio)
+# Bible, by Honest (formerly Lectio)
 
 A single-page PWA Bible reader inspired by the Alabaster Bible aesthetic.
 Live at: **bible.honest-resources.com**
@@ -20,57 +20,42 @@ When working on Lectio, do not reference or import anything from Study Bible. Wh
 ## Project structure
 
 ```
-index.html     — The entire app. All HTML, CSS, and JS in one file.
-sw.js          — Service worker for offline/PWA support.
-manifest.json  — Web app manifest (name, icons, display mode).
-icon.svg       — App icon (SVG, used by manifest and browser tab).
-_headers       — Cloudflare Pages security and cache headers.
-_redirects     — Cloudflare Pages HTTPS redirect rules.
+index.html     — The app: HTML, CSS and JS in one file.
+text/          — World English Bible, web1.json to web9.json (public domain).
+fonts/         — Self-hosted fonts. Nothing comes from Google Fonts.
+sw.js          — Service worker. Keeps the app, text and fonts for offline use.
+manifest.json  — Web app manifest (name "Bible", icons).
+icon.svg, icon-*.png, apple-touch-icon.png — The page and ribbon icon.
 deploy.sh      — One-command deploy script.
-CLAUDE.md      — This file.
 ```
 
-## How to make changes
+## How it fits together (version 2)
 
-All application code lives in `index.html`. Edit it directly.
+The product is called **Bible**, by Honest. Keep it quiet and simple: one page, one bar, one panel.
 
-### Key sections inside index.html
-
-| Section | What it contains |
+| Part of index.html | What it does |
 |---|---|
-| `<style>` block | All CSS — tokens, layout, components |
-| `CONFIG = { ... }` | **Personal API keys** — already filled in |
-| `const S = { ... }` | App state object |
-| `// API` section | Fetch functions for bible-api.com, ESV, API.Bible |
-| `THEME_MAP` | Thematic search keyword expansion (~25 themes) |
-| `function buildText(...)` | Renders verse HTML for a given passage |
-| `async function render(...)` | Main render loop |
-| `// BOOTSTRAP` | Event wiring — all addEventListener calls |
-| `<nav class="bottom-tab-bar">` | Mobile bottom navigation |
+| `CONFIG` | The ESV and API.Bible keys. Must stay at the top of the script. Never print them |
+| "first run of version 2" | Copies `lectio-*` saves and settings into `bible-*`, once. Never changes `lectio-*` |
+| "translations" | `need(place, translation)` fetches a chapter and turns it into blocks |
+| `esvBlocks`, `abBlocks`, `lend` | Turn ESV text, API.Bible HTML and plain verse lists into blocks |
+| `drawn`, `fill`, `wake` | Draw the three pages (before, now, after) |
+| `V = {...}` | Every panel: chapters, books, search, menu, saved, notes, share, compare, trans, aids, plans |
+| `style()` | Applies theme, size, font and layout |
 
-### Common tasks
+A block is `[kind, verse, words, verse, words…]`. Kind 0 is a paragraph, 1 a line of poetry, 2 a line after a gap, 3 a heading.
 
-**Add a translation source**
-1. Add a fetch function in the `// API` section
-2. Add a new spec prefix (e.g. `'nlt:...'`) to `fetchPassage()`
-3. Add entries to `getAllTranslations()`
-4. Add to `buildSelect()` and `renderTransPicker()`
+Translation codes: `web` is built in, `ba:` is bible-api.com, `esv:esv` is Crossway, `ab:<id>` is API.Bible.
 
-**Add a theme**
-1. Add `[data-theme="yourname"]` CSS block with token overrides
-2. Add a `<button data-value="yourname">` in `#themeCtrl`
+Saved passages: `bible-saves` = `[{b, c, v:[verses], h:colour, n:note, t:time, l:translation, x:words}]`. Verses chosen together are one save.
 
-**Add a reading plan**
-Add a new entry to `PLAN_DEFS` and handle it in `buildPlanChapters()`.
+Good to know:
+- One-chapter books must be asked for by name (ESV) or verse range (bible-api.com), or only verse 1 comes back.
+- The Message groups verses (1–2). `ks.r` and `ks.s` hold which.
+- Other translations are kept in memory only, never stored, because of their licences.
+- The keys are locked to bible.honest-resources.com, so ESV and NIV only work on the live address.
 
-**Add a thematic search expansion**
-Add an entry to `THEME_MAP` — key is the theme word, value is array of related keywords.
-
-**Change the app icon**
-Edit `icon.svg` and regenerate the PNG icons (`apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`). Keep the `lectio-*` localStorage keys: renaming them would lose readers' bookmarks.
-
-**Bump the service worker cache** (forces all users to get fresh version)
-In `sw.js`, increment `CACHE_NAME` e.g. `lectio-v2` → `lectio-v3`.
+**Release a change:** raise `VERSION` and `RELEASED` near the top of the script (they fill `appVersion` and `appDate`), and `APP` in `sw.js`. Change `KEEP` only when `text/` or `fonts/` changes.
 
 ## Deploying
 
@@ -94,13 +79,13 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 - `sw.js` must be at root `/sw.js`
 - `manifest.json` must be at `/manifest.json`
 - `icon.svg` must be at `/icon.svg`
-- `_headers` and `_redirects` must be at root for Cloudflare Pages
+- `lectio-*` entries in localStorage: read them, never rename or delete them
 
 ## Versioning
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **1.10.0**
+Current version: **2.0.0**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -108,9 +93,7 @@ Current version: **1.10.0**
 - **MAJOR** — full redesign or structural overhaul → `1.x.x` → `2.0.0`
 
 ### Where to update
-Two places in `index.html`:
-1. `id="appVersion"` — version string
-2. `id="appDate"` — month/year e.g. `June 2026`
+`VERSION` and `RELEASED` near the top of the script in `index.html`, and `APP` in `sw.js`.
 
 ### History
 | Version | What changed |
@@ -128,6 +111,7 @@ Two places in `index.html`:
 | 1.5.0 | Two-row action bar, settings footer close (mobile), search + copy fixes |
 | 1.6.0 | Search redesign: filters, keyword highlight, pagination, settings close fix |
 | 1.7.0 | Full search overhaul: thematic expansion, book filters, infinite scroll, recent searches, reference detection |
+| 2.0.0 | Rebuilt from the prototype: swipe between chapters, one panel, passages saved together, notes, listen, compare, picture sharing, offline text, new name and logo |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
