@@ -23,6 +23,7 @@ When working on Lectio, do not reference or import anything from Study Bible. Wh
 index.html     — The app: HTML, CSS and JS in one file.
 text/          — World English Bible, web1.json to web9.json (public domain).
 fonts/         — Self-hosted fonts. Nothing comes from Google Fonts.
+img/           — The brushed HONEST. logo, for "Built by HONEST." (never typed out).
 sw.js          — Service worker. Keeps the app, text and fonts for offline use.
 manifest.json  — Web app manifest (name "Bible", icons).
 icon.svg, icon-*.png, apple-touch-icon.png — The page and ribbon icon.
@@ -41,6 +42,11 @@ The product is called **Bible**, by Honest. Keep it quiet and simple: one page, 
 | `esvBlocks`, `abBlocks`, `lend` | Turn ESV text, API.Bible HTML and plain verse lists into blocks |
 | `drawn`, `fill`, `wake` | Draw the three pages (before, now, after) |
 | `V = {...}` | Every panel: chapters, books, search, menu, saved, notes, share, compare, trans, aids, plans |
+| `suit()`, `.wide` | Computers and tablets held sideways (960px and up, wider than tall): side panel, verse options beside the verse. Everything else gets the phone layout |
+| `look4()`, `run4()`, `TOPICS` | Search. The World English Bible is searched here; ESV and API.Bible use their own search |
+| `L`, `read()`, `deck()` | Listening, with the device's own voices |
+| `due()`, `ticks()` | Reading plans, ticked off by hand: `bible-plans` = `{plan: {s: start day, n: days done}}` |
+| `out1()`, `in1()` | Back up to a file, and bring one back. Restoring only adds |
 | `style()` | Applies theme, size, font and layout |
 
 A block is `[kind, verse, words, verse, words…]`. Kind 0 is a paragraph, 1 a line of poetry, 2 a line after a gap, 3 a heading.
@@ -48,6 +54,8 @@ A block is `[kind, verse, words, verse, words…]`. Kind 0 is a paragraph, 1 a l
 Translation codes: `web` is built in, `ba:` is bible-api.com, `esv:esv` is Crossway, `ab:<id>` is API.Bible.
 
 Saved passages: `bible-saves` = `[{b, c, v:[verses], h:colour, n:note, t:time, l:translation, x:words}]`. Verses chosen together are one save.
+
+Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, EB Garamond only in the logo. The bar and panels are frosted glass with a very faint edge. Lora, Georgia and Lexend are reading choices in Display.
 
 Good to know:
 - One-chapter books must be asked for by name (ESV) or verse range (bible-api.com), or only verse 1 comes back.
@@ -111,7 +119,7 @@ Current version: **2.0.0**
 | 1.5.0 | Two-row action bar, settings footer close (mobile), search + copy fixes |
 | 1.6.0 | Search redesign: filters, keyword highlight, pagination, settings close fix |
 | 1.7.0 | Full search overhaul: thematic expansion, book filters, infinite scroll, recent searches, reference detection |
-| 2.0.0 | Rebuilt from the prototype: swipe between chapters, one panel, passages saved together, notes, listen, compare, picture sharing, offline text, new name and logo |
+| 2.0.0 | Rebuilt from the prototype: swipe between chapters, side panel on computers, passages saved together, notes, player, new search, compare, plans ticked by hand, backup, picture sharing, offline text, new name and logo |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
