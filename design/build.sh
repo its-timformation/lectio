@@ -1,1 +1,1 @@
-cd /home/claude/t && python3 mix.py && python3 mix2.py && python3 mix3.py && python3 mix4.py && python3 mix5.py && awk '/^<script>$/{f=1;next}/^<\/script>$/{f=0}f' mix/index.html > /tmp/l.js && node --check /tmp/l.js && echo OK
+cd /home/claude/t && python3 mix.py && python3 mix2.py && python3 mix3.py && python3 mix4.py && python3 mix5.py && python3 mix6.py && awk '/^<script>$/{f=1;next}/^<\/script>$/{f=0}f' mix/index.html > /tmp/l.js && node --check /tmp/l.js && echo OK
