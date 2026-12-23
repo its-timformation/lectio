@@ -97,7 +97,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.1.0**
+Current version: **2.1.1**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -128,6 +128,7 @@ Current version: **2.1.0**
 | 2.0.2 | On computers, clicking the page closes an open panel |
 | 2.0.3 | Hover, pressed and focus states in Tim's pattern for every Honest product; more space around the chapter name |
 | 2.1.0 | Translation button in the bottom bar, in place of the one by the title |
+| 2.1.1 | "Next chapter" button says what it is; pointing at a verse tints all of it; more space in the verse options |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
