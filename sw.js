@@ -1,7 +1,7 @@
 /* Bible: works offline with the World English Bible.
    Change APP when index.html changes; change KEEP only if files in /text or /fonts change. */
-const APP = 'bible-v2.0.0', KEEP = 'bible-text-1';
-const SHELL = ['/', '/manifest.json', '/icon.svg', '/icon-192.png', '/img/honest-logo.svg'];
+const APP = 'bible-v2.0.1', KEEP = 'bible-text-1';
+const SHELL = ['/', '/manifest.json', '/icon.svg', '/icon-192.png'];
 const LASTING = [
   ...Array.from({ length: 9 }, (_, i) => `/text/web${i + 1}.json`),
   '/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/dm-sans-latin-wght-normal.woff2',

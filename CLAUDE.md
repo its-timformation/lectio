@@ -23,7 +23,6 @@ When working on Lectio, do not reference or import anything from Study Bible. Wh
 index.html     — The app: HTML, CSS and JS in one file.
 text/          — World English Bible, web1.json to web9.json (public domain).
 fonts/         — Self-hosted fonts. Nothing comes from Google Fonts.
-img/           — The brushed HONEST. logo, for "Built by HONEST." (never typed out).
 sw.js          — Service worker. Keeps the app, text and fonts for offline use.
 manifest.json  — Web app manifest (name "Bible", icons).
 icon.svg, icon-*.png, apple-touch-icon.png — The page and ribbon icon.
@@ -54,6 +53,8 @@ A block is `[kind, verse, words, verse, words…]`. Kind 0 is a paragraph, 1 a l
 Translation codes: `web` is built in, `ba:` is bible-api.com, `esv:esv` is Crossway, `ab:<id>` is API.Bible.
 
 Saved passages: `bible-saves` = `[{b, c, v:[verses], h:colour, n:note, t:time, l:translation, x:words}]`. Verses chosen together are one save.
+
+The sign-off is "Built by Honest" in plain words with the external-link arrow after it, never the brushed logo (Tim, 23 Dec 2026).
 
 Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, EB Garamond only in the logo. The bar and panels are frosted glass with a very faint edge. Lora, Georgia and Lexend are reading choices in Display.
 
@@ -93,7 +94,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.0.0**
+Current version: **2.0.1**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -120,6 +121,7 @@ Current version: **2.0.0**
 | 1.6.0 | Search redesign: filters, keyword highlight, pagination, settings close fix |
 | 1.7.0 | Full search overhaul: thematic expansion, book filters, infinite scroll, recent searches, reference detection |
 | 2.0.0 | Rebuilt from the prototype: swipe between chapters, side panel on computers, passages saved together, notes, player, new search, compare, plans ticked by hand, backup, picture sharing, offline text, new name and logo |
+| 2.0.1 | "Built by Honest" in plain words with the arrow |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
