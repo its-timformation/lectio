@@ -59,7 +59,7 @@ The sign-off is "Built by Honest" in plain words with the external-link arrow af
 
 Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, EB Garamond only in the logo. The bar and panels are frosted glass with a very faint edge. Lora, Georgia and Lexend are reading choices in Display.
 
-States (Tim's pattern for every Honest product, 23 Dec 2026): hover is a 1.5px ink outline inside the shape, pressed adds a light fill, keyboard focus is a 2px ink ring 2px outside. Nothing grows or shrinks. Verses keep a faint tint on hover.
+States (Tim's pattern for every Honest product, 23 Dec 2026): hover is a 1.5px ink outline inside the shape, pressed adds a light fill, keyboard focus is a 2px ink ring 2px outside. Rows in lists and menus get a soft fill instead of the outline. Nothing grows or shrinks. Verses keep a faint tint on hover.
 
 Good to know:
 - One-chapter books must be asked for by name (ESV) or verse range (bible-api.com), or only verse 1 comes back.
@@ -128,7 +128,7 @@ Current version: **2.1.1**
 | 2.0.2 | On computers, clicking the page closes an open panel |
 | 2.0.3 | Hover, pressed and focus states in Tim's pattern for every Honest product; more space around the chapter name |
 | 2.1.0 | Translation button in the bottom bar, in place of the one by the title |
-| 2.1.1 | "Next chapter" button says what it is; pointing at a verse tints all of it; more space in the verse options |
+| 2.1.1 | "Next chapter" button says what it is; pointing at a verse tints all of it; more space in the verse options; rows get a soft fill on hover |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:

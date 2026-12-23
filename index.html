@@ -334,6 +334,9 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .big:active{transform:none;box-shadow:var(--hv);background:color-mix(in srgb,var(--accent) 86%,#000)}.big.sec:active{background:var(--dn)}
 .acts button:active{background:none!important;box-shadow:none!important}.acts button:active i{transform:none;background:var(--dn);box-shadow:var(--hv)}
 .th button:active,.grid button:active{transform:none}
+/* rows in lists and menus: a soft fill, no outline (Tim, 23 Dec). The outline is for things that stand alone */
+@media(hover:hover){:root :is(.p.li,.li,.bpg .bk>button,.vx,.p.tr,.p.row,#tm .p):hover:not(:disabled):not([aria-current]){box-shadow:none;background:color-mix(in srgb,var(--fg) 6%,transparent)!important}}
+:root :is(.p.li,.li,.bpg .bk>button,.vx,.p.tr,.p.row,#tm .p):active:not(:disabled){box-shadow:none;transform:none;background:color-mix(in srgb,var(--fg) 12%,transparent)!important}
 </style>
 <style>
 /* ---------- the translation, in the bar ---------- */
