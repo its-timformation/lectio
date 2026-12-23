@@ -13,4 +13,5 @@ css='''<style>
 '''
 j=s.index('<script>\nconst CONFIG');k=s.rindex('</head>',0,j);s=s[:k]+css+s[k:]
 r('Made by Honest&nbsp;↗</a>','Made by Honest<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M8.500 7H17v8.500"/></svg><span class="sr"> (opens in a new tab)</span></a>')
+r("sh.querySelectorAll('button,input,textarea')","sh.querySelectorAll('button,input,textarea,a[href]')")
 open(P,'w').write(s)
