@@ -39,8 +39,7 @@ button:disabled{opacity:.3;cursor:default}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.p{transition:background-color .25s,transform .25s var(--e),border-color .25s,color .25s}.p:active{background:var(--sub)}
-@media(hover:hover){.p:hover:not(:disabled){background:var(--sub)}}
+.p{transition:background-color .25s,transform .25s var(--e),border-color .25s,color .25s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>
@@ -76,8 +75,6 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 :root[data-g]:not([data-g="0"]) :is(#bar,#back){background:color-mix(in srgb,var(--card) calc(var(--gl)*100%),transparent);-webkit-backdrop-filter:blur(var(--gb)) saturate(1.25);backdrop-filter:blur(var(--gb)) saturate(1.25);border-color:color-mix(in srgb,var(--fg) 9%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 0 0 1px rgba(255,255,255,.18),0 10px 34px rgba(40,28,10,.16)}
 :root[data-t=night][data-g]:not([data-g="0"]) :is(#bar,#back){box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 10px 34px rgba(0,0,0,.5)}
 :root[data-g]:not([data-g="0"]) :is(#bar :is(.side,.ar),#act .do button,#act .x,#back svg){color:color-mix(in srgb,var(--fg) 82%,transparent)}
-:root[data-g]:not([data-g="0"]) #bar .p:active{background:color-mix(in srgb,var(--fg) 9%,transparent)}
-@media(hover:hover){:root[data-g]:not([data-g="0"]) #bar .p:hover{background:color-mix(in srgb,var(--fg) 7%,transparent)}}
 :root[data-g]:not([data-g="0"]) #bar.pick{background:color-mix(in srgb,var(--card) 82%,transparent)}
 :root[data-g]:not([data-g="0"]) #sheet{background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(28px) saturate(1.25);backdrop-filter:blur(28px) saturate(1.25)}
 :root[data-g]:not([data-g="0"]) .stick{background:color-mix(in srgb,var(--card) 90%,transparent)}
@@ -308,6 +305,35 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .end a:focus-visible{color:var(--fg);outline:2px solid var(--accent);outline-offset:-2px}
 .end a:active{color:var(--fg);background:color-mix(in srgb,var(--fg) 9%,transparent)}.end a:active svg{transform:translate(1px,-1px);color:var(--accent);transition-duration:.08s}
 </style>
+<style>
+/* ---------- hover, pressed and focus: Tim's pattern for every Honest product (23 Dec) ---------- */
+:root{--hv:inset 0 0 0 1.5px var(--fg);--dn:color-mix(in srgb,var(--fg) 12%,transparent)}
+:focus-visible{outline:2px solid var(--fg)!important;outline-offset:2px!important}
+#sheet:focus,#sheet:focus-visible{outline:none!important}
+.p,.li,.card,.big,.ttl,.end a,.grid button,.bk>button,.sz button,.seg button,.ctl button,.vx,#eL,#eR{transition:box-shadow .2s,background-color .2s,color .2s,opacity .25s,right .48s var(--e)}
+.ttl{display:inline-block;padding:6px 14px;margin:-6px -14px;border-radius:14px}
+#at{padding:6px 14px}
+.bpg .bk>button{padding:0 14px!important;margin:0 -10px;width:calc(100% + 20px);border-radius:14px}
+.bpg .bk>button{border-bottom:0!important;position:relative}.bpg .bk>button:not([aria-expanded=true])::after{content:"";position:absolute;left:14px;right:14px;bottom:0;height:1px;background:var(--line)}
+@media(hover:hover){.bpg .bk>button:hover::after{opacity:0}}
+.li{border-radius:14px}.pane>.li:not(.bkup),#out .li{padding-left:14px;padding-right:14px;margin-left:-10px;margin-right:-10px;width:calc(100% + 20px)}
+.vx{padding-left:14px;padding-right:14px;margin:0 -10px;width:calc(100% + 20px);border-radius:14px}
+@media(hover:hover){
+ :is(.p,.li,.card:not(.today),.big,.end a,.grid button,.bk>button,.sz button,.ctl button,.vx,#eL,#eR):hover:not(:disabled):not([aria-current]){box-shadow:var(--hv)}
+ .hd:hover .ttl{opacity:1}.ttl:hover,.hd:hover:not(:has(.tb:hover)) .ttl{box-shadow:var(--hv)}
+ .seg button:not([aria-pressed=true]):hover,.th button:not([aria-pressed=true]):hover{box-shadow:var(--hv)}
+ .acts button:hover{box-shadow:none!important}.acts button:hover i{box-shadow:var(--hv)}
+ .sw button:not([aria-pressed=true]):hover i{box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--fg)}
+ .wide .row:hover{background:none}.wide :is(#eL,#eR):hover{background:none;opacity:1}
+ .end a:hover{background:none;color:var(--fg)}
+}
+:is(.p,.li,.end a,.bk>button,.sz button,.ctl button:not(.go),.vx,#eL,#eR,.grid button:not([aria-current]),.seg button:not([aria-pressed=true])):active:not(:disabled){background:var(--dn);box-shadow:var(--hv)}
+:root[data-look="4"] .hd:active:not(:has(.tb:active)) .ttl{opacity:1;background:var(--dn);box-shadow:var(--hv)}
+.card:not(.today):active,.row.p:active,.tr.p:active{transform:none;background:color-mix(in srgb,var(--card) 92%,var(--fg));box-shadow:var(--hv)}
+.big:active{transform:none;box-shadow:var(--hv);background:color-mix(in srgb,var(--accent) 86%,#000)}.big.sec:active{background:var(--dn)}
+.acts button:active{background:none!important;box-shadow:none!important}.acts button:active i{transform:none;background:var(--dn);box-shadow:var(--hv)}
+.th button:active,.grid button:active{transform:none}
+</style>
 </head>
 <body>
 <style>
@@ -462,7 +488,7 @@ const CONFIG = {
   apiBibleKey: 'UgEBpBmtItCwT8EF18Rkb',
 };
 {
-const VERSION='2.0.2',RELEASED='December 2026';
+const VERSION='2.0.3',RELEASED='December 2026';
 const N='Genesis~50|Exodus~40|Leviticus~27|Numbers~36|Deuteronomy~34|Joshua~24|Judges~21|Ruth~4|1 Samuel~31|2 Samuel~24|1 Kings~22|2 Kings~25|1 Chronicles~29|2 Chronicles~36|Ezra~10|Nehemiah~13|Esther~10|Job~42|Psalms~150|Proverbs~31|Ecclesiastes~12|Song of Solomon~8|Isaiah~66|Jeremiah~52|Lamentations~5|Ezekiel~48|Daniel~12|Hosea~14|Joel~3|Amos~9|Obadiah~1|Jonah~4|Micah~7|Nahum~3|Habakkuk~3|Zephaniah~3|Haggai~2|Zechariah~14|Malachi~4|Matthew~28|Mark~16|Luke~24|John~21|Acts~28|Romans~16|1 Corinthians~16|2 Corinthians~13|Galatians~6|Ephesians~6|Philippians~4|Colossians~4|1 Thessalonians~5|2 Thessalonians~3|1 Timothy~6|2 Timothy~4|Titus~3|Philemon~1|Hebrews~13|James~5|1 Peter~5|2 Peter~3|1 John~5|2 John~1|3 John~1|Jude~1|Revelation~22';
 const B=N.split('|').map(s=>{const[n,c]=s.split('~');return{n,c:+c}});
 const $=i=>document.getElementById(i),root=document.documentElement;

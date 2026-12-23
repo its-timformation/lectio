@@ -58,6 +58,8 @@ The sign-off is "Built by Honest" in plain words with the external-link arrow af
 
 Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, EB Garamond only in the logo. The bar and panels are frosted glass with a very faint edge. Lora, Georgia and Lexend are reading choices in Display.
 
+States (Tim's pattern for every Honest product, 23 Dec 2026): hover is a 1.5px ink outline inside the shape, pressed adds a light fill, keyboard focus is a 2px ink ring 2px outside. Nothing grows or shrinks. Verses keep a faint tint on hover.
+
 Good to know:
 - One-chapter books must be asked for by name (ESV) or verse range (bible-api.com), or only verse 1 comes back.
 - The Message groups verses (1–2). `ks.r` and `ks.s` hold which.
@@ -94,7 +96,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.0.2**
+Current version: **2.0.3**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -123,6 +125,7 @@ Current version: **2.0.2**
 | 2.0.0 | Rebuilt from the prototype: swipe between chapters, side panel on computers, passages saved together, notes, player, new search, compare, plans ticked by hand, backup, picture sharing, offline text, new name and logo |
 | 2.0.1 | "Built by Honest" in plain words with the arrow |
 | 2.0.2 | On computers, clicking the page closes an open panel |
+| 2.0.3 | Hover, pressed and focus states in Tim's pattern for every Honest product; more space around the chapter name |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
