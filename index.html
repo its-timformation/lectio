@@ -334,6 +334,16 @@ html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .acts button:active{background:none!important;box-shadow:none!important}.acts button:active i{transform:none;background:var(--dn);box-shadow:var(--hv)}
 .th button:active,.grid button:active{transform:none}
 </style>
+<style>
+/* ---------- the translation, in the bar ---------- */
+#nav .side{width:44px!important;font-size:0!important;gap:0}#nav .ar{width:40px}
+#at{padding:6px 4px;min-width:0}
+#bT{flex:none;height:calc(46px*var(--ub));min-width:54px;max-width:92px;padding:0 9px;margin-right:2px;border-radius:16px;font:650 calc(15px*var(--ub))/1 var(--fu);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bT.lg{font-size:calc(12.5px*var(--ub));padding:0 6px}
+.wide #bar{width:min(500px,calc(100% - 24px))}.wide #nav .side{width:62px!important;font-size:calc(12.5px*var(--ub))!important;gap:1px}.wide #at{padding:6px 14px}
+#tm{position:fixed;z-index:12;width:min(320px,calc(100vw - 24px));max-height:60vh;overflow-y:auto;padding:8px;border-radius:22px;background:var(--card);border:1px solid color-mix(in srgb,var(--fg) 10%,transparent);box-shadow:0 2px 8px rgba(30,20,8,.08),0 14px 40px rgba(30,20,8,.2);font-family:var(--fu);transform-origin:80% 100%;animation:tmi .22s var(--e)}#tm[hidden]{display:none}@keyframes tmi{from{opacity:0;transform:translateY(8px)}}
+#tm button{display:grid;grid-template-columns:minmax(52px,auto) 1fr 20px;align-items:center;gap:8px;width:100%;min-height:48px;padding:6px 12px;border-radius:14px;text-align:left;font-size:calc(16px*var(--us));line-height:1.3;color:var(--fg)}#tm button+button{margin-top:2px}#tm b{font-weight:650}#tm svg{width:19px;color:var(--accent);opacity:0}#tm [aria-checked=true] svg{opacity:1}#tm .al{grid-template-columns:1fr 20px;color:var(--muted)}#tm .al svg{opacity:1;color:inherit}
+@media(prefers-reduced-motion:reduce){#tm{animation:none}}
+</style>
 </head>
 <body>
 <style>
@@ -410,6 +420,7 @@ sup{font-size:max(13px,.62em);line-height:0;color:var(--accent);padding-right:.2
   <button class="ar p" id="bP" aria-label="Previous chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
   <button class="p" id="at" aria-haspopup="dialog"></button>
   <button class="ar p" id="bN" aria-label="Next chapter"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+  <button class="p" id="bT" aria-haspopup="menu"></button>
   <button class="side p" id="bM"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
  </div>
  <div id="hear"><button class="p" id="hR" aria-haspopup="dialog"><b></b><small></small></button><button class="ar p" id="hP" aria-label="Back a verse"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="p" id="hY"></button><button class="ar p" id="hN" aria-label="On a verse"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><button class="ar p" id="hX" aria-label="Stop listening"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -488,7 +499,7 @@ const CONFIG = {
   apiBibleKey: 'UgEBpBmtItCwT8EF18Rkb',
 };
 {
-const VERSION='2.0.3',RELEASED='December 2026';
+const VERSION='2.1.0',RELEASED='December 2026';
 const N='Genesis~50|Exodus~40|Leviticus~27|Numbers~36|Deuteronomy~34|Joshua~24|Judges~21|Ruth~4|1 Samuel~31|2 Samuel~24|1 Kings~22|2 Kings~25|1 Chronicles~29|2 Chronicles~36|Ezra~10|Nehemiah~13|Esther~10|Job~42|Psalms~150|Proverbs~31|Ecclesiastes~12|Song of Solomon~8|Isaiah~66|Jeremiah~52|Lamentations~5|Ezekiel~48|Daniel~12|Hosea~14|Joel~3|Amos~9|Obadiah~1|Jonah~4|Micah~7|Nahum~3|Habakkuk~3|Zephaniah~3|Haggai~2|Zechariah~14|Malachi~4|Matthew~28|Mark~16|Luke~24|John~21|Acts~28|Romans~16|1 Corinthians~16|2 Corinthians~13|Galatians~6|Ephesians~6|Philippians~4|Colossians~4|1 Thessalonians~5|2 Thessalonians~3|1 Timothy~6|2 Timothy~4|Titus~3|Philemon~1|Hebrews~13|James~5|1 Peter~5|2 Peter~3|1 John~5|2 John~1|3 John~1|Jude~1|Revelation~22';
 const B=N.split('|').map(s=>{const[n,c]=s.split('~');return{n,c:+c}});
 const $=i=>document.getElementById(i),root=document.documentElement;
@@ -572,7 +583,7 @@ function drawn(e){const p=e._p,ks=have(p);if(!ks)return;const seen=new Set;let f
  const body=look.vl?ks.filter(k=>k[0]===3).map(k=>`<p class="h">${esc(k[2])}</p>`).join('')+versesOf(ks).map(([v,t])=>`<p class="one">${span(v,t)}</p>`).join('')
  :ks.map(k=>{if(k[0]===3)return`<p class="h">${esc(k[2])}</p>`;let h='';for(let i=1;i<k.length;i+=2)h+=span(k[i],k[i+1]);const c=k[0]?(k[0]===2?'l g':'l'):first?'first':'';first=false;return`<p class="${c}">${h}</p>`}).join('');
  const nx=step(p,1),t=tr(T);e._ok=T;e.lang=T==='ba:clementine'?'la':'en';
- e.innerHTML=`<div class="in">${hd(p,`<button class="tb p" aria-label="${esc(t.a||'Translation')}, ${esc(t.n)}. Change translation">${esc(t.a||'Translation')}</button>`)}<div class="tx">${body}</div>${nx?`<button class="on p">${label(nx)}</button>`:''}<p class="cr">${T==='web'?'World English Bible. Public domain.':chs.get(id(p,T))?.cr||esc(t.n)}</p></div>`;pins(e);ticks(e);if(e===pg[1]){prog();if(L.on)light()}}
+ e.innerHTML=`<div class="in">${hd(p,'')}<div class="tx">${body}</div>${nx?`<button class="on p">${label(nx)}</button>`:''}<p class="cr">${T==='web'?'World English Bible. Public domain.':chs.get(id(p,T))?.cr||esc(t.n)}</p></div>`;pins(e);ticks(e);if(e===pg[1]){prog();if(L.on)light()}}
 const versesOf=ks=>{const m=new Map;ks.forEach(k=>{if(k[0]!==3)for(let i=1;i<k.length;i+=2)m.set(k[i],(m.get(k[i])||'')+' '+k[i+1])});return[...m].map(([v,t])=>[v,flat(t).trim()])};
 /* fetch a page's words. Neighbours wait until they're likely to be wanted, to go easy on the services we use */
 function wake(e){const p=e._p,s=T;if(!p||e._ok===s)return Promise.resolve();return need(p,s).then(()=>{if(e._p===p&&T===s&&e._ok!==s)drawn(e)}).catch(x=>{if(e._p===p&&T===s)e.innerHTML=`<div class="in wait"><h1>${label(p)}</h1><p>${why(x,s)}</p><button class="on p retry">Try again</button>${s==='web'?'':'<button class="on p swap">Read it in the World English Bible</button>'}</div>`})}
@@ -582,8 +593,12 @@ let soon;
 const prog=()=>{const e=pg[1],m=e.scrollHeight-e.clientHeight;$('read').style.transform=`scaleX(${m>40?Math.min(1,e.scrollTop/m):0})`};
 /* chapters you stayed on for a few seconds, newest first */
 let been=get('been',[]),stay;
-function settle(){root.classList.toggle('under',pg[1].scrollTop>56);{const t=wide&&stack.at(-1);if(t?.k==='compare'&&t.a.all&&(t.a.b!==at.b||t.a.c!==at.c)){t.a={...at,v:[],all:true};head();redraw('compare')}$('eL').disabled=!step(at,-1);$('eR').disabled=!step(at,1)}clearTimeout(stay);{const p={b:at.b,c:at.c};stay=setTimeout(()=>{been=[p,...been.filter(x=>x.b!==p.b||x.c!==p.c)].slice(0,6);put('been',been)},6000)}wake(pg[1]);clearTimeout(soon);soon=setTimeout(()=>wake(pg[2]),T==='web'?0:2500);follow();prog();last=pg[1].scrollTop;run=0;pg.forEach((e,i)=>e.inert=i!==1);$('bP').disabled=!step(at,-1);$('bN').disabled=!step(at,1)}
-function title(d){const s=label(at);$('at').className='p'+(s.length>14?' long':'');$('at').innerHTML=`<span class="${d<0?'gl':d>0?'gr':''}">${s}</span>`;$('at').setAttribute('aria-label',s+'. Choose a chapter')}
+function settle(){root.classList.toggle('under',pg[1].scrollTop>56);{const t=wide&&stack.at(-1);if(t?.k==='compare'&&t.a.all&&(t.a.b!==at.b||t.a.c!==at.c)){t.a={...at,v:[],all:true};head();redraw('compare')}$('eL').disabled=!step(at,-1);$('eR').disabled=!step(at,1)}clearTimeout(stay);{const p={b:at.b,c:at.c};stay=setTimeout(()=>{been=[p,...been.filter(x=>x.b!==p.b||x.c!==p.c)].slice(0,6);put('been',been)},6000)}wake(pg[1]);clearTimeout(soon);soon=setTimeout(()=>wake(pg[2]),T==='web'?0:2500);follow();prog();last=pg[1].scrollTop;run=0;pg.forEach((e,i)=>e.inert=i!==1);nameT();$('bP').disabled=!step(at,-1);$('bN').disabled=!step(at,1)}
+/* long names are shortened in the bar on phones; screen readers get the whole name */
+const SHORT={Deuteronomy:'Deut','Song of Solomon':'Song',Ecclesiastes:'Eccles',Lamentations:'Lam',Zephaniah:'Zeph',Zechariah:'Zech',Philippians:'Phil',Colossians:'Col',Revelation:'Rev',Galatians:'Gal',Ephesians:'Eph'},short=p=>{const n=B[p.b].n;return wide?label(p):(SHORT[n]||n.replace('Psalms','Psalm').replace('Samuel','Sam').replace('Chronicles','Chron').replace('Corinthians','Cor').replace('Thessalonians','Thess').replace('Timothy','Tim'))+' '+p.c};
+function title(d){const s=label(at),e=$('at');e.className='p';e.innerHTML=`<span class="${d<0?'gl':d>0?'gr':''}">${short(at)}</span>`;e.setAttribute('aria-label',s+'. Choose a chapter');fitT()}
+function fitT(){const e=$('at'),x=e.firstElementChild;if(!x)return;e.style.fontSize='';const room=e.clientWidth-(wide?28:8),w=x.offsetWidth;if(room>0&&w>room)e.style.fontSize=Math.max(12,parseFloat(getComputedStyle(e).fontSize)*room/w)+'px'}
+addEventListener('resize',()=>title(0));document.fonts?.ready.then(()=>fitT());
 /* a way back after any jump */
 let from=null;const way=p=>{from=p;const e=$('back');e.classList.toggle('up',!!p);if(p)e.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Back to '+label(p)};
 const go=(p,v)=>{const o={...at,y:pg[1].scrollTop};jump(p,v);if(o.b!==p.b||o.c!==p.c)if(!hits)way(o);hitbar()};
@@ -599,8 +614,24 @@ function turn(d,ms=420){finish();const to=step(at,d);if(!to){place(0,320);return
  done=()=>{if(d>0){const e=pg.shift();pg.push(e)}else{const e=pg.pop();pg.unshift(e)}place(0);fill(pg[d>0?2:0],step(at,d));settle()};
  timer=setTimeout(finish,calm.matches?0:ms+20)}
 
+/* ---------- the translation button ---------- */
+/* starred first, then the ones used lately. Two starred: one tap swaps them. Nothing to choose from yet: the full list */
+let used=get('used',[]);
+const mine=()=>{const k=new Set(allT().map(t=>t.s));return[...stars,T,...used].filter((x,i,a)=>k.has(x)&&a.indexOf(x)===i).slice(0,Math.max(5,stars.length))};
+const pair=()=>stars.length===2&&stars.includes(T);
+function nameT(){const t=tr(T),e=$('bT');e.textContent=t.a||'Bible';e.classList.toggle('lg',(t.a||'').length>5);const o=pair()&&tr(stars.find(x=>x!==T));e.setAttribute('aria-label',(t.a||'')+', '+t.n+'. '+(o?'Switch to '+o.n:'Change translation'));o?e.removeAttribute('aria-haspopup'):e.setAttribute('aria-haspopup',mine().length>1?'menu':'dialog')}
+const tm=document.createElement('div');tm.id='tm';tm.hidden=true;tm.setAttribute('role','menu');tm.setAttribute('aria-label','Translation');document.body.append(tm);
+const shutT=f=>{if(tm.hidden)return;tm.hidden=true;if(f)$('bT').focus({preventScroll:true})};
+$('bT').onclick=()=>{if(!tm.hidden)return shutT(1);const l=mine();if(pair()){use(stars.find(x=>x!==T));return say(tr(T).n)}if(l.length<2)return show('trans','one');
+ tm.innerHTML=l.map(s=>`<button class="p" role="menuitemradio" aria-checked="${s===T}" data-to="${esc(s)}"><b>${esc(tr(s).a)}</b><span>${esc(tr(s).n)}</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></button>`).join('')+'<button class="al p" role="menuitem" data-to="">All translations<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>';
+ tm.hidden=false;const q=$('bT').getBoundingClientRect(),z=$('bar').getBoundingClientRect(),w=tm.offsetWidth;tm.style.left=Math.max(12,Math.min(innerWidth-w-12,z.right-w))+'px';tm.style.bottom=innerHeight-z.top+10+'px';tm.querySelector('[aria-checked=true]')?.focus({preventScroll:true})};
+tm.onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=b.dataset.to;shutT(1);s?use(s):show('trans','one')};
+addEventListener('click',e=>{if(!tm.hidden&&!e.target.closest('#tm,#bT')){shutT();e.stopPropagation();e.preventDefault()}},true);
+addEventListener('resize',()=>shutT());
+addEventListener('keydown',e=>{if(tm.hidden)return;const a=[...tm.querySelectorAll('button')],i=a.indexOf(document.activeElement),n={ArrowDown:i+1,ArrowUp:i-1,Home:0,End:a.length-1}[e.key];if(e.key==='Escape'){e.stopPropagation();shutT(1)}else if(e.key==='Tab'){e.preventDefault();shutT(1)}else if(n!=null){e.preventDefault();e.stopPropagation();a[(n+a.length)%a.length].focus()}},true);
+
 /* change translation and stay at the same verse */
-function use(s){if(s===T)return;const f=[...pg[1].querySelectorAll('.v')].find(x=>x.getBoundingClientRect().bottom>90),v=pg[1].scrollTop>60&&f?+f.dataset.v:0,was=L.on;if(was)quiet();clear();finish();T=s;put('tr',s);fill(pg[1],at,1);fill(pg[0],step(at,-1));fill(pg[2],step(at,1));settle();
+function use(s){if(s===T)return;const f=[...pg[1].querySelectorAll('.v')].find(x=>x.getBoundingClientRect().bottom>90),v=pg[1].scrollTop>60&&f?+f.dataset.v:0,was=L.on;if(was)quiet();clear();finish();used=[s,T,...used].filter((x,i,a)=>a.indexOf(x)===i).slice(0,5);put('used',used);T=s;put('tr',s);fill(pg[1],at,1);fill(pg[0],step(at,-1));fill(pg[2],step(at,1));settle();
  if(v)wake(pg[1]).then(()=>{const x=pg[1].querySelector(`[data-v="${v}"]`);if(x)last=pg[1].scrollTop=Math.max(0,x.getBoundingClientRect().top-pg[1].getBoundingClientRect().top+pg[1].scrollTop-90)})}
 
 /* the page follows the finger */
@@ -667,7 +698,7 @@ stage.addEventListener('click',e=>{if(moved){moved=false;return}
  /* with a panel open at the side, a click anywhere on the page just closes it. Buttons, the keyboard, Shift-click and choosing text carry on as usual */
  if(wide&&stack.length&&e.detail&&!(e.shiftKey&&sel.size)&&!e.target.closest('.retry,.swap')){if(!String(getSelection()))hide();return}
  const pin=e.target.closest('.pin');if(pin){clear();writing=false;return show('note',saves[+pin.dataset.pin])}
- const td=e.target.closest('.tickday');if(td)return tickday(td.dataset.tick);if(e.target.closest('.retry'))return jump(at);if(e.target.closest('.swap'))return use('web');if(e.target.closest('.tb'))return show('trans','one');if(e.target.closest('.on'))return turn(1);if(e.target.closest('.hd'))return show('books');
+ const td=e.target.closest('.tickday');if(td)return tickday(td.dataset.tick);if(e.target.closest('.retry'))return jump(at);if(e.target.closest('.swap'))return use('web');if(e.target.closest('.on'))return turn(1);if(e.target.closest('.hd'))return show('books');
  const v=e.target.closest('.v');if(v){if(String(getSelection()))return;const n=+v.dataset.v;if(e.shiftKey&&sel.size&&anchor){pg[1].querySelectorAll('.v').forEach(x=>{const m=+x.dataset.v;if(m>=Math.min(n,anchor)&&m<=Math.max(n,anchor))sel.add(m)});return pick()}anchor=n;if(!sel.size&&(cur=holds(at,n)))sel=new Set(cur.v);else sel.has(n)?sel.delete(n):sel.add(n);if(!sel.size)cur=null;pick();if(sel.has(n)){const o=v.getBoundingClientRect().bottom-$('bar').getBoundingClientRect().top+20;if(o>0)pg[1].scrollBy({top:o,behavior:calm.matches?'auto':'smooth'})}}else if(sel.size)clear();else bar($('bar').classList.contains('off'))});
 /* press and hold a verse, then drag over the ones you want */
 let hd1=null;const under=(x,y)=>{for(const d of [0,-11,11,-20]){const v=+document.elementFromPoint(x,y+d)?.closest('.v')?.dataset.v;if(v)return v}return 0};
@@ -807,7 +838,7 @@ sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
  else if(d.go){const[b,c,v0,z0]=d.go.split(':').map(Number),v=d.id?saves[+d.id].v:z0?span4({v:v0,z:z0}):v0,hq=$('q')?.value.trim();if(stack.at(-1).k==='search'){if(hq)keep(hq);lastTop=stack.at(-1).e.scrollTop;hits=d.i!=null?{q:d.n||hq.replace(/["“”]/g,''),l:found.map(x=>[x[0],x[1],x[2]]),i:+d.i}:null}else hits=null;const stay1=wide&&/^(search|saved|notes)$/.test(stack.at(-1).k);if(stay1){sh.querySelectorAll('.row[aria-current]').forEach(x=>x.removeAttribute('aria-current'));if(t.matches('.row'))t.setAttribute('aria-current','true')}else{back=null;hide()}go({b,c},v)}
  else if(d.theme){look.t=d.theme;style();t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t))}
  else if(d.sz){look.s=Math.max(16,Math.min(28,look.s+ +d.sz));$('size').value=look.s;style()}
- else if(d.star){const on=!stars.includes(d.star);stars=on?[...stars,d.star]:stars.filter(x=>x!==d.star);put('stars',stars);if(on&&!cmp.includes(d.star)){cmp=[...cmp,d.star];put('cmp',cmp)}redraw('trans');[...sh.querySelectorAll('[data-star]')].find(b=>b.dataset.star===d.star)?.focus({preventScroll:true})}
+ else if(d.star){const on=!stars.includes(d.star);stars=on?[...stars,d.star]:stars.filter(x=>x!==d.star);put('stars',stars);nameT();if(on&&!cmp.includes(d.star)){cmp=[...cmp,d.star];put('cmp',cmp)}redraw('trans');[...sh.querySelectorAll('[data-star]')].find(b=>b.dataset.star===d.star)?.focus({preventScroll:true})}
  else if(d.tick||d.untick){const k=d.tick||d.untick;plans[k].n+=d.tick?1:-1;just=null;put('plans',plans);redraw('plans');pg.forEach(ticks)}else if(d.skip){plans[d.skip].n=Math.max(0,today()-plans[d.skip].s);put('plans',plans);redraw('plans');pg.forEach(ticks)}
  else if(d.ctl){const k=d.ctl;L.hand=0;if(k==='play'){if(!L.on){L.on=true;L.b=at.b;L.c=at.c}L.play=!L.play;read()}else if(k==='pv'||k==='nv'){const a=nums(),i=a.indexOf(L.v)+(k==='nv'?1:-1);if(a[i])seekTo(i)}else turn(k==='nc'?1:-1)}
  else if(d.vox){put('voice',d.vox);t.parentNode.querySelectorAll('.vx').forEach(b=>b.setAttribute('aria-pressed',b===t));if(L.play)read();else{const u=new SpeechSynthesisUtterance(verse(at,L.v||1).split(/(?<=[.!?;:])\s/)[0]);const v=voice();if(v){u.voice=v;u.lang=v.lang}u.rate=L.rate;hush();speechSynthesis.speak(u)}}

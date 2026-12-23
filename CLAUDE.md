@@ -44,6 +44,7 @@ The product is called **Bible**, by Honest. Keep it quiet and simple: one page, 
 | `suit()`, `.wide` | Computers and tablets held sideways (960px and up, wider than tall): side panel, verse options beside the verse. Everything else gets the phone layout |
 | `look4()`, `run4()`, `TOPICS` | Search. The World English Bible is searched here; ESV and API.Bible use their own search |
 | `L`, `read()`, `deck()` | Listening, with the device's own voices |
+| `mine()`, `pair()`, `nameT()`, `#tm` | The translation button in the bar. Lists starred translations, then recent ones (`bible-used`). Exactly two starred: one tap swaps them |
 | `due()`, `ticks()` | Reading plans, ticked off by hand: `bible-plans` = `{plan: {s: start day, n: days done}}` |
 | `out1()`, `in1()` | Back up to a file, and bring one back. Restoring only adds |
 | `style()` | Applies theme, size, font and layout |
@@ -96,7 +97,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.0.3**
+Current version: **2.1.0**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -126,6 +127,7 @@ Current version: **2.0.3**
 | 2.0.1 | "Built by Honest" in plain words with the arrow |
 | 2.0.2 | On computers, clicking the page closes an open panel |
 | 2.0.3 | Hover, pressed and focus states in Tim's pattern for every Honest product; more space around the chapter name |
+| 2.1.0 | Translation button in the bottom bar, in place of the one by the title |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
