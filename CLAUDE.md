@@ -45,6 +45,7 @@ The product is called **Bible**, by Honest. Keep it quiet and simple: one page, 
 | `look4()`, `run4()`, `TOPICS` | Search. The World English Bible is searched here; ESV and API.Bible use their own search |
 | `L`, `read()`, `deck()` | Listening, with the device's own voices |
 | `mine()`, `pair()`, `nameT()`, `#tm` | The translation button in the bar. Lists starred translations, then recent ones (`bible-used`). Exactly two starred: one tap swaps them |
+| `getWords()`, `placesOf()`, `away()` | The quiet line into Worship Words, from its public list `texts.json` (`bible-words`, once a day) |
 | `due()`, `ticks()` | Reading plans, ticked off by hand: `bible-plans` = `{plan: {s: start day, n: days done}}` |
 | `out1()`, `in1()` | Back up to a file, and bring one back. Restoring only adds |
 | `style()` | Applies theme, size, font and layout |
@@ -60,6 +61,8 @@ The sign-off is "Built by Honest" in plain words with the external-link arrow af
 Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, EB Garamond only in the logo. The bar and panels are frosted glass with a very faint edge. Lora, Georgia and Lexend are reading choices in Display.
 
 States (Tim's pattern for every Honest product, 23 Dec 2026): hover is a 1.5px ink outline inside the shape, pressed adds a light fill, keyboard focus is a 2px ink ring 2px outside. Rows in lists and menus get a soft fill instead of the outline. Nothing grows or shrinks. Verses keep a faint tint on hover.
+
+Links that leave for another Honest product (Tim, 24 Dec 2026): quiet, but never like a link inside Bible. The other product's mark and name, the outward arrow, a new tab, and what it is ("Call to worship, Psalm 95:1–7 in Worship Words"), never just "text".
 
 Good to know:
 - One-chapter books must be asked for by name (ESV) or verse range (bible-api.com), or only verse 1 comes back.
@@ -97,7 +100,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.1.1**
+Current version: **2.2.0**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -129,6 +132,7 @@ Current version: **2.1.1**
 | 2.0.3 | Hover, pressed and focus states in Tim's pattern for every Honest product; more space around the chapter name |
 | 2.1.0 | Translation button in the bottom bar, in place of the one by the title |
 | 2.1.1 | "Next chapter" button says what it is; pointing at a verse tints all of it; more space in the verse options; rows get a soft fill on hover |
+| 2.2.0 | A quiet line under a chapter when Worship Words has a text from it |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
