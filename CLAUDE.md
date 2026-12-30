@@ -46,6 +46,7 @@ The product is called **Bible**, by Honest. Keep it quiet and simple: one page, 
 | `L`, `read()`, `deck()` | Listening, with the device's own voices |
 | `mine()`, `pair()`, `nameT()`, `#tm` | The translation button in the bar. Lists starred translations, then recent ones (`bible-used`). Exactly two starred: one tap swaps them |
 | `getWords()`, `placesOf()`, `away()` | The quiet line into Worship Words, from its public list `texts.json` (`bible-words`, once a day) |
+| `countIt()` | Honest Analytics: counts a chapter once it's been open 2 seconds. Only on the live address. `?honest-dont-count=1` leaves a browser out |
 | `due()`, `ticks()` | Reading plans, ticked off by hand: `bible-plans` = `{plan: {s: start day, n: days done}}` |
 | `out1()`, `in1()` | Back up to a file, and bring one back. Restoring only adds |
 | `style()` | Applies theme, size, font and layout |
@@ -100,7 +101,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.2.0**
+Current version: **2.2.1**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -133,6 +134,7 @@ Current version: **2.2.0**
 | 2.1.0 | Translation button in the bottom bar, in place of the one by the title |
 | 2.1.1 | "Next chapter" button says what it is; pointing at a verse tints all of it; more space in the verse options; rows get a soft fill on hover |
 | 2.2.0 | A quiet line under a chapter when Worship Words has a text from it |
+| 2.2.1 | Page views counted with Honest Analytics: no cookies, nothing about the reader |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
