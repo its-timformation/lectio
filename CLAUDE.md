@@ -105,7 +105,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.4.1**
+Current version: **2.4.2**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -142,6 +142,7 @@ Current version: **2.4.1**
 | 2.3.0 | A quiet prompt to install Bible, and a row for it in the Menu |
 | 2.4.0 | Chapters opened lately in the NIV, NLT and The Message can be read offline |
 | 2.4.1 | The new icon in every browser tab: favicon.ico and a PNG added, and new icon addresses so browsers drop the old one |
+| 2.4.2 | Reading plans from the old app start at day 1, not part way through; Start again button |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
