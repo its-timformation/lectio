@@ -25,7 +25,8 @@ text/          — World English Bible, web1.json to web9.json (public domain).
 fonts/         — Self-hosted fonts. Nothing comes from Google Fonts.
 sw.js          — Service worker. Keeps the app, text and fonts for offline use.
 manifest.json  — Web app manifest (name "Bible", icons).
-icon.svg, icon-*.png, apple-touch-icon.png — The page and ribbon icon.
+icon.svg, icon-*.png, apple-touch-icon.png, favicon.ico, favicon-48.png — The page and ribbon icon.
+                 If it changes, raise ?v= in index.html and manifest.json, or browsers keep the old one.
 deploy.sh      — One-command deploy script.
 ```
 
@@ -104,7 +105,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.4.0**
+Current version: **2.4.1**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -140,6 +141,7 @@ Current version: **2.4.0**
 | 2.2.1 | Page views counted with Honest Analytics: no cookies, nothing about the reader |
 | 2.3.0 | A quiet prompt to install Bible, and a row for it in the Menu |
 | 2.4.0 | Chapters opened lately in the NIV, NLT and The Message can be read offline |
+| 2.4.1 | The new icon in every browser tab: favicon.ico and a PNG added, and new icon addresses so browsers drop the old one |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
