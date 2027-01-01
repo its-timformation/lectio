@@ -47,6 +47,7 @@ The product is called **Bible**, by Honest. Keep it quiet and simple: one page, 
 | `mine()`, `pair()`, `nameT()`, `#tm` | The translation button in the bar. Lists starred translations, then recent ones (`bible-used`). Exactly two starred: one tap swaps them |
 | `getWords()`, `placesOf()`, `away()` | The quiet line into Worship Words, from its public list `texts.json` (`bible-words`, once a day) |
 | `countIt()` | Honest Analytics: counts a chapter once it's been open 2 seconds. Only on the live address. `?honest-dont-count=1` leaves a browser out |
+| `askKeep()`, `canKeep()`, `#keep` | The install prompt. From the second day, at the end of a chapter, once a visit. Not now = 60 days, twice = never (`bible-keep`, `bible-days`). iPhone gets steps, as it has no install box, and its Home Screen app has its own storage |
 | `due()`, `ticks()` | Reading plans, ticked off by hand: `bible-plans` = `{plan: {s: start day, n: days done}}` |
 | `out1()`, `in1()` | Back up to a file, and bring one back. Restoring only adds |
 | `style()` | Applies theme, size, font and layout |
@@ -64,6 +65,8 @@ Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, EB 
 States (Tim's pattern for every Honest product, 23 Dec 2026): hover is a 1.5px ink outline inside the shape, pressed adds a light fill, keyboard focus is a 2px ink ring 2px outside. Rows in lists and menus get a soft fill instead of the outline. Nothing grows or shrinks. Verses keep a faint tint on hover.
 
 Links that leave for another Honest product (Tim, 24 Dec 2026): quiet, but never like a link inside Bible. The other product's mark and name, the outward arrow, a new tab, and what it is ("Call to worship, Psalm 95:1–7 in Worship Words"), never just "text".
+
+Wording: the same words as the other Honest products. The list is in the Honest Project, `claude/brand/shared-wording.md` (Tim, 1 Jan 2027). Plain British English, sentence case, and say a thing once.
 
 Good to know:
 - One-chapter books must be asked for by name (ESV) or verse range (bible-api.com), or only verse 1 comes back.
@@ -101,7 +104,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.2.1**
+Current version: **2.3.0**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -135,6 +138,7 @@ Current version: **2.2.1**
 | 2.1.1 | "Next chapter" button says what it is; pointing at a verse tints all of it; more space in the verse options; rows get a soft fill on hover |
 | 2.2.0 | A quiet line under a chapter when Worship Words has a text from it |
 | 2.2.1 | Page views counted with Honest Analytics: no cookies, nothing about the reader |
+| 2.3.0 | A quiet prompt to install Bible, and a row for it in the Menu |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:
