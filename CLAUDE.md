@@ -71,7 +71,7 @@ Wording: the same words as the other Honest products. The list is in the Honest 
 Good to know:
 - One-chapter books must be asked for by name (ESV) or verse range (bible-api.com), or only verse 1 comes back.
 - The Message groups verses (1–2). `ks.r` and `ks.s` hold which.
-- Other translations are kept in memory only, never stored, because of their licences.
+- API.Bible translations (NIV, NLT, The Message): chapters opened lately are kept on the device (`lateCh`, `stow()`, `recall()`, saved as `bible-late`) for reading offline. Their limits: under 500 verses for each translation, gone after 14 days. Don't raise these without API.Bible's written yes, and never put this text in the backup file. Every other translation is kept in memory only, because of their licences. Claude must not read ESV text (Crossway bars AI systems).
 - The keys are locked to bible.honest-resources.com, so ESV and NIV only work on the live address.
 
 **Release a change:** raise `VERSION` and `RELEASED` near the top of the script (they fill `appVersion` and `appDate`), and `APP` in `sw.js`. Change `KEEP` only when `text/` or `fonts/` changes.
@@ -104,7 +104,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.3.0**
+Current version: **2.4.0**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -139,6 +139,7 @@ Current version: **2.3.0**
 | 2.2.0 | A quiet line under a chapter when Worship Words has a text from it |
 | 2.2.1 | Page views counted with Honest Analytics: no cookies, nothing about the reader |
 | 2.3.0 | A quiet prompt to install Bible, and a row for it in the Menu |
+| 2.4.0 | Chapters opened lately in the NIV, NLT and The Message can be read offline |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:

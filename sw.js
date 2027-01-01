@@ -1,6 +1,6 @@
 /* Bible: works offline with the World English Bible.
    Change APP when index.html changes; change KEEP only if files in /text or /fonts change. */
-const APP = 'bible-v2.3.0', KEEP = 'bible-text-1';
+const APP = 'bible-v2.4.0', KEEP = 'bible-text-1';
 const SHELL = ['/', '/manifest.json', '/icon.svg', '/icon-192.png'];
 const LASTING = [
   ...Array.from({ length: 9 }, (_, i) => `/text/web${i + 1}.json`),
@@ -18,7 +18,7 @@ self.addEventListener('activate', e => {
 const save = (name, req, r) => { if (r.ok) { const copy = r.clone(); caches.open(name).then(c => c.put(req, copy)).catch(() => {}); } return r; };
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return; /* other translations are never stored */
+  if (e.request.method !== 'GET' || u.origin !== location.origin) return; /* other translations aren't kept here; index.html keeps a few recent chapters (lateCh) */
   if (e.request.mode === 'navigate') {
     e.respondWith(fetch(e.request).then(r => save(APP, '/', r)).catch(() => caches.match('/'))); return;
   }
