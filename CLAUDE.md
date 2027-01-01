@@ -27,6 +27,7 @@ sw.js          — Service worker. Keeps the app, text and fonts for offline use
 manifest.json  — Web app manifest (name "Bible", icons).
 icon.svg, icon-*.png, apple-touch-icon.png, favicon.ico, favicon-48.png — The page and ribbon icon.
                  If it changes, raise ?v= in index.html and manifest.json, or browsers keep the old one.
+splash/        — iPhone and iPad loading screens, drawn by scripts/splash-screens.py. Android's comes from manifest.json.
 deploy.sh      — One-command deploy script.
 ```
 
@@ -47,6 +48,7 @@ The product is called **Bible**, by Honest. Keep it quiet and simple: one page, 
 | `L`, `read()`, `deck()` | Listening, with the device's own voices |
 | `mine()`, `pair()`, `nameT()`, `#tm` | The translation button in the bar. Lists starred translations, then recent ones (`bible-used`). Exactly two starred: one tap swaps them |
 | `getWords()`, `placesOf()`, `away()` | The quiet line into Worship Words, from its public list `texts.json` (`bible-words`, once a day) |
+| `rise()`, `hold()`, `pull()`, `loose()`, `still()` | Moving the panel on phones. Only ever by transform: laid out once at its tallest, slid, then given its real height when it stops. Never animate its height |
 | `countIt()` | Honest Analytics: counts a chapter once it's been open 2 seconds. Only on the live address. `?honest-dont-count=1` leaves a browser out |
 | `askKeep()`, `canKeep()`, `#keep` | The install prompt. From the second day, at the end of a chapter, once a visit. Not now = 60 days, twice = never (`bible-keep`, `bible-days`). iPhone gets steps, as it has no install box, and its Home Screen app has its own storage |
 | `due()`, `ticks()` | Reading plans, ticked off by hand: `bible-plans` = `{plan: {s: start day, n: days done}}` |
@@ -105,7 +107,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.4.2**
+Current version: **2.4.3**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -143,6 +145,7 @@ Current version: **2.4.2**
 | 2.4.0 | Chapters opened lately in the NIV, NLT and The Message can be read offline |
 | 2.4.1 | The new icon in every browser tab: favicon.ico and a PNG added, and new icon addresses so browsers drop the old one |
 | 2.4.2 | Reading plans from the old app start at day 1, not part way through; Start again button |
+| 2.4.3 | The panel glides with your finger; loading screens like Church Hub's and Service Kit's |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:

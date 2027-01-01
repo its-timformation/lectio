@@ -9,6 +9,21 @@
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/icon.svg?v=2">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<link rel="apple-touch-startup-image" href="/splash/bible-375x667@2.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-414x736@3.png" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-375x812@3.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-414x896@2.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-414x896@3.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-390x844@3.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-428x926@3.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-393x852@3.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-430x932@3.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-402x874@3.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-440x956@3.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-768x1024@2.png" media="(device-width:768px) and (device-height:1024px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-820x1180@2.png" media="(device-width:820px) and (device-height:1180px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-834x1194@2.png" media="(device-width:834px) and (device-height:1194px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="/splash/bible-1024x1366@2.png" media="(device-width:1024px) and (device-height:1366px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
 <link rel="preload" href="/fonts/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/dm-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="A quiet place to read the Bible, by Honest.">
@@ -104,7 +119,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;strok
 .pane.books{height:100%;overflow:hidden;display:flex;flex-direction:column;padding:6px 0 0}
 .books .seg{margin:0 20px 10px;flex:none}
 .pager{flex:1;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}.pager::-webkit-scrollbar,.bpg::-webkit-scrollbar{display:none}
-.bpg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-x:hidden;overflow-y:auto;overscroll-behavior:auto contain;padding:0 20px 36px;scrollbar-width:none}
+.bpg{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-x:hidden;overflow-y:auto;overscroll-behavior:auto contain;padding:0 20px calc(36px + var(--sb,0px));scrollbar-width:none}
 .bpg h3{margin:16px 12px 4px;font:600 calc(13.5px*var(--us))/1.4 DM,sans-serif;color:var(--muted)}.bpg h3:first-child{margin-top:2px}
 .bpg .bk button{display:flex;align-items:center;min-height:calc(48px*var(--us));transition:background-color .25s,color .25s}
 .bpg [data-book][aria-expanded=true]{background:color-mix(in srgb,var(--accent) 13%,transparent);color:var(--accent);font-weight:600}
@@ -192,7 +207,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .snug #hand{cursor:default}
 /* the menu's footer keeps its place at the bottom */
 .pane.foot1{min-height:100%;display:flex;flex-direction:column;padding-bottom:0}.foot1>*{flex:none}
-.foot1 .end{position:sticky;bottom:0;z-index:1;margin:auto -20px 0;padding:4px 24px 8px;justify-content:space-between;border-top:1px solid var(--line);background:var(--card)}
+.foot1 .end{position:sticky;bottom:0;z-index:1;margin:auto -20px 0;padding:4px 24px calc(8px + var(--sb,0px));justify-content:space-between;border-top:1px solid var(--line);background:var(--card)}
 .foot1 .bkup{margin-bottom:16px}
 /* sliding through chapters: the same reference as the page header, on glass, with a line to show where you are */
 #big{display:block;padding:0;background:color-mix(in srgb,var(--bg) 45%,transparent);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
@@ -391,6 +406,10 @@ sup{font-size:max(13px,.62em);line-height:0;color:var(--accent);padding-right:.2
 .cr{margin:34px 0 0;text-align:center;font-size:14px;line-height:1.5;color:var(--muted)}.cr a{color:inherit}
 .wait .on+.on{margin-top:4px}
 .wait{text-align:center;color:var(--muted)}
+/* while a chapter loads: grey lines, like the other Honest products. They wait 250ms, so quick chapters don't flash them */
+.soon{opacity:0;animation:soon1 .3s .25s forwards}.soon i{display:block;height:.62em;margin:0 0 1em;border-radius:8px;background:var(--sub);animation:soon2 1.8s ease-in-out infinite}.soon br{display:block;content:"";margin:0 0 1.2em}
+@keyframes soon1{to{opacity:1}}@keyframes soon2{50%{opacity:.5}}
+@media(prefers-reduced-motion:reduce){.soon{opacity:1}}
 </style>
 <main id="stage"></main>
 
@@ -449,17 +468,17 @@ sup{font-size:max(13px,.62em);line-height:0;color:var(--accent);padding-right:.2
 <style>
 #shade{position:fixed;inset:0;z-index:9;background:var(--shade);opacity:0;pointer-events:none;transition:opacity .4s}
 #shade.up{opacity:1;pointer-events:auto}
-#sheet{position:fixed;z-index:10;left:50%;bottom:0;width:min(520px,100%);background:var(--card);border-radius:28px 28px 0 0;box-shadow:var(--lift);transform:translate(-50%,105%);visibility:hidden;transition:transform .48s var(--e),visibility 0s .48s;padding-bottom:env(safe-area-inset-bottom);overflow:hidden}
+#sheet{position:fixed;z-index:10;left:50%;bottom:0;width:min(520px,100%);background:var(--card);border-radius:28px 28px 0 0;box-shadow:var(--lift);transform:translate(-50%,105%);visibility:hidden;transition:transform .48s var(--e),visibility 0s .48s;bottom:-60px;padding-bottom:60px;overflow:hidden;--sb:env(safe-area-inset-bottom)}.wide #sheet{--sb:0px}
 #sheet.up{transform:translate(-50%,0);visibility:visible;transition:transform .48s var(--e)}
-#sheet.drag,#shade.drag,#sheet.drag #panes{transition:none}
+#sheet.mv{will-change:transform}:root[data-g] #sheet.mv.mv{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)}
 #grip{touch-action:none;cursor:grab;padding:0 12px 6px}#hand{display:block;width:88px;height:24px;margin:0 auto -2px;border-radius:12px;cursor:grab;touch-action:none}#hand i{display:block;width:38px;height:4px;border-radius:2px;background:var(--line);margin:0 auto;transition:width .3s var(--e),background-color .3s}#sheet.full #hand i{width:26px;background:var(--muted)}#sheet{transition-property:transform,visibility}
 #top{display:flex;align-items:center;min-height:calc(48px*var(--us));gap:4px}
 #top h2{flex:1;margin:0;padding-left:10px;font:var(--is) calc(28px*var(--us))/1.1 var(--fi);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .logo{display:inline-flex;align-items:center;gap:10px;font:500 calc(29px*var(--us))/1.2 Logo,serif;letter-spacing:-.01em}.logo svg{width:32px;height:32px;stroke:none;fill:#95591F}.logo path+path{fill:#E0B06A}:root[data-t=night] .logo svg{fill:#E0A95A}:root[data-t=night] .logo path+path{fill:#A8682B}:root[data-t=sepia] .logo path+path{fill:#D09B50}
 #top button{height:calc(44px*var(--us));border-radius:22px;flex:none}#top .i{width:44px;display:grid;place-items:center;color:var(--muted)}
 #top .w{padding:0 16px;border:1px solid var(--line);font-size:calc(16px*var(--us))}
-#panes{position:relative;transition:height .42s var(--e)}
-.pane{position:absolute;inset:0 0 auto;max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px 24px;transition:transform .42s var(--e),opacity .3s;scrollbar-width:none}
+#panes{position:relative}
+.pane{position:absolute;inset:0 0 auto;max-height:100%;overflow-y:auto;overscroll-behavior:contain;padding:6px 20px calc(24px + var(--sb,0px));transition:transform .42s var(--e),opacity .3s;scrollbar-width:none}
 .pane::-webkit-scrollbar{display:none}
 .pane.R{transform:translateX(100%);opacity:0}.pane.L{transform:translateX(-28%);opacity:0}
 .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -516,7 +535,7 @@ const CONFIG = {
   apiBibleKey: 'UgEBpBmtItCwT8EF18Rkb',
 };
 {
-const VERSION='2.4.2',RELEASED='January 2027';
+const VERSION='2.4.3',RELEASED='January 2027';
 const N='Genesis~50|Exodus~40|Leviticus~27|Numbers~36|Deuteronomy~34|Joshua~24|Judges~21|Ruth~4|1 Samuel~31|2 Samuel~24|1 Kings~22|2 Kings~25|1 Chronicles~29|2 Chronicles~36|Ezra~10|Nehemiah~13|Esther~10|Job~42|Psalms~150|Proverbs~31|Ecclesiastes~12|Song of Solomon~8|Isaiah~66|Jeremiah~52|Lamentations~5|Ezekiel~48|Daniel~12|Hosea~14|Joel~3|Amos~9|Obadiah~1|Jonah~4|Micah~7|Nahum~3|Habakkuk~3|Zephaniah~3|Haggai~2|Zechariah~14|Malachi~4|Matthew~28|Mark~16|Luke~24|John~21|Acts~28|Romans~16|1 Corinthians~16|2 Corinthians~13|Galatians~6|Ephesians~6|Philippians~4|Colossians~4|1 Thessalonians~5|2 Thessalonians~3|1 Timothy~6|2 Timothy~4|Titus~3|Philemon~1|Hebrews~13|James~5|1 Peter~5|2 Peter~3|1 John~5|2 John~1|3 John~1|Jude~1|Revelation~22';
 const B=N.split('|').map(s=>{const[n,c]=s.split('~');return{n,c:+c}});
 const $=i=>document.getElementById(i),root=document.documentElement;
@@ -622,7 +641,7 @@ const versesOf=ks=>{const m=new Map;ks.forEach(k=>{if(k[0]!==3)for(let i=1;i<k.l
 /* fetch a page's words. Neighbours wait until they're likely to be wanted, to go easy on the services we use */
 function wake(e){const p=e._p,s=T;if(!p||e._ok===s)return Promise.resolve();return need(p,s).then(()=>{if(e._p===p&&T===s&&e._ok!==s)drawn(e)}).catch(x=>{if(e._p===p&&T===s)e.innerHTML=`<div class="in wait"><h1>${label(p)}</h1><p>${why(x,s)}</p><button class="on p retry">Try again</button>${s==='web'?'':'<button class="on p swap">Read it in the World English Bible</button>'}</div>`})}
 function fill(e,p,now){e.scrollTop=0;e._p=p;e._ok='';e.classList.remove('fade');if(!p){e.innerHTML='';return}
- if(have(p))return drawn(e);e.innerHTML=`<div class="in">${hd(p,'')}</div>`;if(now||T==='web')wake(e)}
+ if(have(p))return drawn(e);e.innerHTML=`<div class="in">${hd(p,'')}<div class="soon" role="status"><span class="sr">Loading</span>${[96,88,93,60,0,91,97,84,45].map(n=>n?`<i style="width:${n}%"></i>`:'<br>').join('')}</div></div>`;if(now||T==='web')wake(e)}
 let soon;
 const prog=()=>{const e=pg[1],m=e.scrollHeight-e.clientHeight;$('read').style.transform=`scaleX(${m>40?Math.min(1,e.scrollTop/m):0})`};
 /* chapters you stayed on for a few seconds, newest first */
@@ -873,8 +892,8 @@ const most=()=>innerHeight-gr0().offsetHeight-10,gr0=()=>$('grip');
 const allOf=()=>{const s=stack.at(-1),h=panes.style.height;panes.style.height='auto';const n=s.e.scrollHeight;panes.style.height=h;return n};
 const rest0=()=>{const v=V[stack.at(-1).k],m=innerHeight*(v.tall?.86:v.low?.5:v.high?.84:.72)-gr0().offsetHeight;return v.tall?m:Math.min(m,allOf())};
 const topmost=()=>{const s=stack.at(-1);return V[s.k].tall||s.k==='note'&&writing?most():Math.min(most(),Math.max(rest0(),allOf()))},more1=()=>topmost()>rest0()+3;
-const fit=()=>{if(!stack.length)return;const m=more1();if(!m&&full){full=false;sh.classList.remove('full')}sh.classList.toggle('snug',!m);$('hand').setAttribute('aria-label',m?full?'Make this panel smaller':'Make this panel bigger':'Close this panel');panes.style.height=(full?topmost():rest0())+'px'};
-const grow=on=>{full=on;sh.classList.toggle('full',on);fit()};
+const fit=v1=>{if(typeof v1==='object')v1=0;if(!stack.length)return;const m=more1();if(!m&&full){full=false;sh.classList.remove('full')}sh.classList.toggle('snug',!m);$('hand').setAttribute('aria-label',m?full?'Make this panel smaller':'Make this panel bigger':'Close this panel');if(sh.classList.contains('drag')&&!v1)return;rise(full?topmost():rest0(),v1===true?0:v1||0)};
+const grow=(on,v)=>{full=on;sh.classList.toggle('full',on);fit(v||true)};
 function pane(k,a,cls){const e=document.createElement('div');e.className='pane '+cls+(V[k].cls?' '+V[k].cls:'');e.innerHTML=V[k].h(a);panes.append(e);stack.push({k,a,e});return e}
 const note=()=>stack.at(-1).a;
 const reach1=()=>{const t=top1();if(broad()&&t.k==='compare'){t.e.tabIndex=0;t.e.setAttribute('aria-label','Translations side by side');t.e.setAttribute('role','region')}};
@@ -884,15 +903,15 @@ const reveal=()=>{const s=stack.at(-1);if(s?.k!=='books')return s?.e.querySelect
  half=at.b>38;flip(half);const t=s.e.querySelector('[data-book][aria-current]'),q=t.closest('.bpg');if(B[at.b].c>1)unfold(t,at.b,1);q.scrollTop=t.getBoundingClientRect().top-q.getBoundingClientRect().top-34};
 sh.addEventListener('scroll',e=>{const p=e.target;if(!p.classList?.contains('pager'))return;const x=p.scrollLeft/p.clientWidth,g=p.previousElementSibling,on=x>.5;g.classList.add('live');g.style.setProperty('--i',x);if(on!==half){half=on;g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.half==='1')===on))}},true);
 addEventListener('resize',()=>{if(stack.at(-1)?.k==='books')flip(half)});
-function show(k,a){$('keep')?.classList.remove('on1');if(wide&&stack.length){const o=stack[0].k===k&&/^(menu|books|search|voice)$/.test(k)&&stack.length===1;if(o)return hide();tidy();full=false}fell.clear();finish();$('say').classList.remove('on1');if(!['compare','note','share'].includes(k))clear();back=document.activeElement;panes.innerHTML='';stack=[];panes.style.transition='none';const e=pane(k,a,'');head();fit();if(k!=='search')reveal();panes.offsetHeight;panes.style.transition='';sh.style.transform='';shade.style.opacity='';sh.classList.add('up');shade.classList.add('up');root.classList.add('open');hitbar();stage.inert=$('bar').inert=!wide||broad();if(wide)beside();(k==='search'?$('q'):sh).focus({preventScroll:true});if(k==='share')draw();if(k==='note'){if(!a.x)load(a.b).then(()=>{if(!writing)redraw('note')}).catch(()=>{});if(writing)pen()}if(k==='search')warm()}
+function show(k,a){$('keep')?.classList.remove('on1');if(wide&&stack.length){const o=stack[0].k===k&&/^(menu|books|search|voice)$/.test(k)&&stack.length===1;if(o)return hide();tidy();full=false}fell.clear();finish();$('say').classList.remove('on1');if(!['compare','note','share'].includes(k))clear();back=document.activeElement;panes.innerHTML='';stack=[];panes.style.transition='none';const e=pane(k,a,'');head();fit();if(k!=='search')reveal();panes.offsetHeight;panes.style.transition='';still();sh.classList.add('mv');rest2=setTimeout(still,520);sh.classList.add('up');shade.classList.add('up');root.classList.add('open');hitbar();stage.inert=$('bar').inert=!wide||broad();if(wide)beside();(k==='search'?$('q'):sh).focus({preventScroll:true});if(k==='share')draw();if(k==='note'){if(!a.x)load(a.b).then(()=>{if(!writing)redraw('note')}).catch(()=>{});if(writing)pen()}if(k==='search')warm()}
 function push(k,a){const o=stack.at(-1).e,e=pane(k,a,'R');head();fit();reveal();e.offsetHeight;e.classList.remove('R');o.classList.add('L');o.inert=true;$('top').querySelector('[data-back]')?.focus({preventScroll:true});if(k==='note'){if(writing)pen();else if(!a.x)load(a.b).then(()=>redraw('note')).catch(()=>{})}}
 function pop(){tidy();const o=stack.pop(),s=stack.at(-1);o.e.classList.add('R');o.e.inert=true;setTimeout(()=>o.e.remove(),420);s.e.inert=false;if(s.k!=='search')s.e.innerHTML=V[s.k].h(s.a);s.e.classList.remove('L');head();fit();sh.focus({preventScroll:true})}
-function hide(){shade.classList.remove('see');tidy();if(stack.some(x=>x.k==='note')){if(cur?.n)clear();else pick()}root.classList.remove('open','broad','noting');full=false;setTimeout(hitbar);sh.classList.remove('full');sh.classList.remove('up','drag');shade.classList.remove('up','drag');sh.style.transform='';shade.style.opacity='';stage.inert=$('bar').inert=false;stack=[];back?.isConnected&&back.focus({preventScroll:true});back=null}
-let settled=0;shade.onclick=()=>{if(performance.now()-settled>450)hide()};
+function hide(v){const go2=phone()&&!calm.matches&&stack.length?glide(Math.max(1,sh.offsetHeight*1.05-slid1()),v||0):null;shade.classList.remove('see');tidy();if(stack.some(x=>x.k==='note')){if(cur?.n)clear();else pick()}root.classList.remove('open','broad','noting');full=false;setTimeout(hitbar);sh.classList.remove('full');still(1);if(go2){sh.classList.add('mv');sh.style.transition=`transform ${go2[0]}ms ${go2[1]},visibility 0s ${go2[0]}ms`;shade.style.transition=`opacity ${go2[0]}ms`;rest2=setTimeout(still,go2[0]+30)}sh.classList.remove('up','drag');shade.classList.remove('up','drag');stage.inert=$('bar').inert=false;stack=[];back?.isConnected&&back.focus({preventScroll:true});back=null}
+let settled=0;shade.onclick=()=>{if(performance.now()-settled>450)hide()};sh.addEventListener('wheel',e=>{if(phone()&&stack.length&&!full&&e.deltaY>0&&more1())grow(true)},{passive:true});
 sh.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if('close'in d)hide();else if('back'in d)pop();else if(d.push)push(d.push,d.push==='trans'?(stack.at(-1).k==='compare'?'cmp':'one'):undefined);
  else if(d.tr){if(stack.at(-1).a==='one'){back=null;hide();use(d.tr)}else{cmp=cmp.includes(d.tr)?cmp.filter(x=>x!==d.tr):[...cmp,d.tr];put('cmp',cmp);t.setAttribute('aria-pressed',cmp.includes(d.tr))}}
- else if(d.set){const[k,v]=d.set.split(':');look[k]=v;if(k==='ui')setTimeout(fit,30);t.parentNode.style.setProperty('--i',[...t.parentNode.children].indexOf(t));t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));style()}
+ else if(d.set){const[k,v]=d.set.split(':');look[k]=v;if(k==='ui')setTimeout(()=>fit(),30);t.parentNode.style.setProperty('--i',[...t.parentNode.children].indexOf(t));t.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===t));style()}
  else if(d.flip){look[d.flip]=!look[d.flip];t.setAttribute('aria-checked',look[d.flip]);style();if(/^(vl|bi)$/.test(d.flip))pg.forEach(e=>e._ok&&drawn(e))}
  else if(t.id==='cmpall'){hide();show('compare',{...at,v:[],all:true})}
  else if('link'in d)linkOut();
@@ -927,20 +946,33 @@ sh.addEventListener('pointerdown',e=>{const q=e.target.closest('.sz');if(!q||e.p
 sh.addEventListener('pointermove',e=>{const k=sz0;if(!k)return;const dx=e.clientX-k.x;if(!k.on){if(Math.abs(e.clientY-k.y)>8&&Math.abs(e.clientY-k.y)>Math.abs(dx)){sz0=null;return}if(Math.abs(dx)<8)return;k.on=true;k.x=e.clientX;try{k.q.setPointerCapture(e.pointerId)}catch{}return}const n=Math.max(16,Math.min(28,Math.round(k.s+(e.clientX-k.x)/k.w*12)));if(n!==look.s){k.i.value=look.s=n;style()}});
 ['pointerup','pointercancel'].forEach(n=>sh.addEventListener(n,()=>sz0=null));
 /* pull it down to close */
-/* one finger, three places: closed, resting, tall */
-let s0=null;const gr=$('grip');
-const hold=y=>({y,ly:y,t:performance.now(),v:0,d:0,h:panes.offsetHeight,base:rest0(),top:topmost()});
+/* one finger, three places: closed, resting, tall. The panel only ever moves by transform: it's laid out once at its tallest,
+   slid, and given its real height when it stops. Resizing it on every frame is what made it stutter */
+let s0=null,rest2;const gr=$('grip'),phone=()=>!wide;
+const slid1=()=>new DOMMatrix(getComputedStyle(sh).transform).f;
+const foot=()=>stack.at(-1)?.e.querySelector('.end');
+function at2(y,keep,tr){sh.style.transition=tr||'none';sh.style.transform=`translate3d(-50%,${y}px,0)`;const f=foot();if(f){f.style.transition=tr||'none';f.style.transform=y>0?`translate3d(0,${-Math.min(y,keep)}px,0)`:''}}
+function still(hang){clearTimeout(rest2);rest2=0;sh.classList.remove('mv');sh.style.transition=sh.style.transform='';shade.style.transition=shade.style.opacity='';const f=foot();if(f&&!hang)f.style.transition=f.style.transform=''}
+/* carry on at the finger's own speed: the curve starts as steep as the flick was */
+const glide=(far,v)=>{const q=Math.abs(v),ms=q>.15?Math.max(200,Math.min(400,far/q*1.7)):380;return[Math.round(ms),q>.15?`cubic-bezier(.3,${Math.min(1,q*ms/Math.max(far,1)*.3).toFixed(2)},.3,1)`:EASE]};
+/* bring the panel to this height, from wherever it is now */
+function rise(h,v=0){if(wide||!sh.classList.contains('up')||calm.matches){if(rest2)still();panes.style.height=h+'px';return}
+ const y=slid1(),H0=panes.offsetHeight,seen=H0-y;if(Math.abs(seen-h)<1){still();panes.style.height=h+'px';return}
+ clearTimeout(rest2);sh.classList.add('mv');const H=Math.max(h,seen,H0),keep=H-Math.min(rest0(),H);panes.style.height=H+'px';at2(H-seen,keep);sh.offsetHeight;
+ const[ms,e]=glide(Math.abs(seen-h),v);at2(H-h,keep,`transform ${ms}ms ${e}`);shade.style.transition=`opacity ${ms}ms`;shade.style.opacity='';
+ rest2=setTimeout(()=>{panes.style.height=h+'px';still()},ms+30)}
+const hold=y=>{clearTimeout(rest2);const base=rest0(),top=topmost(),seen=panes.offsetHeight-slid1(),H=Math.max(top,seen);sh.classList.add('mv');panes.style.height=H+'px';at2(H-seen,H-Math.min(base,seen));
+ return{y,ly:y,t:performance.now(),v:0,d:0,y0:H-seen,H,low:H-Math.min(base,seen),base,top,all:Math.min(base,seen)+gr.offsetHeight}};
 const lift=on=>{sh.classList.toggle('drag',on);shade.classList.toggle('drag',on)};
-function pull(k,y){const now=performance.now(),dt=now-k.t;if(dt>0){k.v=.5*k.v+.5*(y-k.ly)/dt;k.ly=y;k.t=now}k.d=y-k.y;
- const h=k.h-k.d,top=k.top,low=Math.min(k.base,k.h);panes.style.height=Math.max(low,h>top?top+(h-top)*.12:h)+'px';k.down=Math.max(0,low-h);
- sh.style.transform=`translate(-50%,${k.down}px)`;shade.style.opacity=1-k.down/sh.offsetHeight}
-function loose(k,ok){lift(false);settled=performance.now();if(performance.now()-k.t>90)k.v=0;
- if(ok&&k.down&&(k.down>sh.offsetHeight*.3||k.v>.5))return hide();
- sh.style.transform='';shade.style.opacity='';if(!ok)return grow(full);
- if(Math.abs(k.d)<6)return k.tap?more1()?grow(!full):hide():grow(full);
- if(k.down)return grow(false);
- const h=panes.offsetHeight;grow(k.v<-.35?true:k.v>.35?false:h>(k.base+k.top)/2)}
-gr.addEventListener('pointerdown',e=>{if(wide)return;const b=e.target.closest('button');s0=hold(e.clientY);s0.tap=b?.id==='hand';s0.wait=b&&!s0.tap;if(!s0.wait){gr.setPointerCapture(e.pointerId);lift(true)}});
+function pull(k,y){const now=performance.now(),dt=now-k.t;if(dt>0){const n=(y-k.ly)/dt,w=Math.min(1,dt/30);k.v+=(n-k.v)*w;k.ly=y;k.t=now}k.d=y-k.y;
+ const n=k.y0+k.d;k.now=n<0?n*.12:n;k.down=Math.max(0,n-k.low);if(!k.f)k.f=requestAnimationFrame(()=>{k.f=0;if(k.done)return;at2(k.now,k.low);shade.style.transition='none';shade.style.opacity=Math.max(0,1-k.down/k.all)})}
+function loose(k,ok){k.done=1;cancelAnimationFrame(k.f);if(k.now!=null)at2(k.now,k.low);settled=performance.now();if(performance.now()-k.t>90)k.v=0;
+ if(ok&&k.down&&k.v>-.2&&(k.down+k.v*140>k.all*.34||k.v>.5)){lift(false);return hide(k.v)}
+ const go1=on=>{grow(on,k.v);lift(false)};if(!ok)return go1(full);
+ if(Math.abs(k.d)<6){if(!k.tap)return go1(full);if(k.top>k.base+3)return go1(!full);lift(false);return hide()}
+ if(k.down)return go1(false);
+ const n=k.y0+k.d;go1(k.v<-.3?true:k.v>.3?false:n<k.low/2)}
+gr.addEventListener('pointerdown',e=>{if(wide||!stack.length)return;const b=e.target.closest('button');s0=hold(e.clientY);s0.tap=b?.id==='hand';s0.wait=b&&!s0.tap;if(!s0.wait){gr.setPointerCapture(e.pointerId);lift(true)}});
 gr.addEventListener('pointermove',e=>{if(!s0)return;if(s0.wait){if(Math.abs(e.clientY-s0.y)<9)return;s0.wait=false;gr.setPointerCapture(e.pointerId);lift(true)}pull(s0,e.clientY)});
 ['pointerup','pointercancel'].forEach(n=>gr.addEventListener(n,e=>{if(!s0)return;const k=s0;s0=null;if(!k.wait)loose(k,n==='pointerup')}));
 $('hand').addEventListener('click',e=>{if(e.detail===0)more1()?grow(!full):hide()});
@@ -1034,7 +1066,7 @@ addEventListener('gesturestart',e=>e.preventDefault());
 let pu=null;
 sh.addEventListener('touchstart',e=>{const q=stack.at(-1)?.e;pu=!wide&&q&&e.touches.length===1&&!e.target.closest('input[type=range],#grip')?{q:e.target.closest('.bpg')||q,y:e.touches[0].clientY,x:e.touches[0].clientX}:null},{passive:true});
 sh.addEventListener('touchmove',e=>{if(!pu)return;const y=e.touches[0].clientY,dy=y-pu.y;
- if(!pu.k){if(Math.abs(dy)<6)return;const down=dy>0&&pu.q.scrollTop<=0,up=dy<0&&!full&&pu.q.scrollHeight>pu.q.clientHeight+2;if(!(down||up)||Math.abs(e.touches[0].clientX-pu.x)>Math.abs(dy)){pu=null;return}pu.k=hold(y);lift(true);if(/^(q|nx)$/.test(document.activeElement.id))document.activeElement.blur()}
+ if(!pu.k){const dx=Math.abs(e.touches[0].clientX-pu.x),ady=Math.abs(dy);if(!ady&&!dx)return;const down=dy>0&&pu.q.scrollTop<=0,up=dy<0&&!full&&(pu.up??=more1());if(!(down||up)||dx>ady){if(dx+ady>5||ady>=dx)pu=null;return}if(e.cancelable)e.preventDefault();if(ady<5)return;pu.k=hold(y);lift(true);if(/^(q|nx)$/.test(document.activeElement.id))document.activeElement.blur()}
  if(e.cancelable)e.preventDefault();pull(pu.k,y)},{passive:false});
 ['touchend','touchcancel'].forEach(n=>sh.addEventListener(n,()=>{if(!pu)return;const k=pu.k;pu=null;if(k)loose(k,n==='touchend')}));
 
@@ -1113,7 +1145,7 @@ async function linkOut(){const a=stack.at(-1).a,url=location.origin+'/?book='+en
 
 stage.addEventListener('keydown',e=>{const b=e.target.closest?.('.vb');if(!b||!/^(ArrowDown|ArrowUp|Home|End)$/.test(e.key))return;e.preventDefault();const a=[...pg[1].querySelectorAll('.vb')],i=a.indexOf(b),n=a[{ArrowDown:i+1,ArrowUp:i-1,Home:0,End:a.length-1}[e.key]];if(!n)return;b.tabIndex=-1;n.tabIndex=0;n.focus({preventScroll:true});const c=n.parentNode.getBoundingClientRect();if(c.top<80||c.bottom>innerHeight-200)pg[1].scrollBy({top:c.top-innerHeight*.35})});
 addEventListener('keydown',e=>{if(e.key===' '&&L.on&&!e.target.closest?.('button,input,textarea,a')){e.preventDefault();L.play=!L.play;L.hand=0;read();return}if(e.key==='Escape'){if(stack.length)hide();else clear();return}if(stack.length&&(!wide||broad())||e.metaKey||e.ctrlKey||e.altKey||e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1);if(e.key==='/'){e.preventDefault();$('bS').click()}});
-addEventListener('resize',fit);
+addEventListener('resize',()=>fit());
 root.dataset.look=4;root.dataset.g=1;root.classList.add('sans');
 suit();style();jump(at,begin);{const o=get('spot',0);if(!begin&&o?.v>1&&o.b===at.b&&o.c===at.c)wake(pg[1]).then(()=>requestAnimationFrame(()=>{const x=pg[1].querySelector(`[data-v="${o.v}"]`);if(x&&at.b===o.b&&at.c===o.c){last=pg[1].scrollTop=Math.max(0,x.getBoundingClientRect().top-pg[1].getBoundingClientRect().top-(wide?98:64));prog()}}))}if(T.startsWith('ab:')&&!tr(T).a)moreT().then(()=>pg.forEach(e=>e._ok&&drawn(e))).catch(()=>{});
 if(!navigator.connection?.saveData)setTimeout(()=>warm(),4000);
