@@ -1,6 +1,6 @@
 # Bible: logo files
 
-The mark is a page and a ribbon. The name is always just "Bible", in EB Garamond, drawn as outlines.
+The mark is a page and a ribbon. The name is always just "Bible", in DM Sans semibold, drawn as outlines (`scripts/brand-name.py`; EB Garamond until 1 Jan 2027).
 
 | File | Use |
 |---|---|

@@ -1,11 +1,10 @@
 /* Bible: works offline with the World English Bible.
    Change APP when index.html changes; change KEEP only if files in /text or /fonts change. */
-const APP = 'bible-v2.4.3', KEEP = 'bible-text-1';
+const APP = 'bible-v2.4.4', KEEP = 'bible-text-1';
 const SHELL = ['/', '/manifest.json', '/icon.svg', '/icon-192.png'];
 const LASTING = [
   ...Array.from({ length: 9 }, (_, i) => `/text/web${i + 1}.json`),
   '/fonts/source-serif-4-latin-wght-normal.woff2', '/fonts/dm-sans-latin-wght-normal.woff2',
-  '/fonts/eb-garamond-latin-wght-normal.woff2',
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(APP).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

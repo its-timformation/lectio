@@ -63,7 +63,7 @@ Saved passages: `bible-saves` = `[{b, c, v:[verses], h:colour, n:note, t:time, l
 
 The sign-off is "Built by Honest" in plain words with the external-link arrow after it, never the brushed logo (Tim, 23 Dec 2026).
 
-Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, EB Garamond only in the logo. The bar and panels are frosted glass with a very faint edge. Lora, Georgia and Lexend are reading choices in Display.
+Look: DM Sans for headings and controls, Source Serif 4 (light) for reading, and the name "Bible" in the logo is DM Sans drawn as outlines (`scripts/brand-name.py`), like every Honest product (Tim, 1 Jan 2027). The bar and panels are frosted glass with a very faint edge. Lora, Georgia and Lexend are reading choices in Display.
 
 States (Tim's pattern for every Honest product, 23 Dec 2026): hover is a 1.5px ink outline inside the shape, pressed adds a light fill, keyboard focus is a 2px ink ring 2px outside. Rows in lists and menus get a soft fill instead of the outline. Nothing grows or shrinks. Verses keep a faint tint on hover.
 
@@ -107,7 +107,7 @@ Keys are domain-locked to `bible.honest-resources.com`. Do not share the file pu
 
 Lectio uses semantic versioning: `MAJOR.MINOR.PATCH`
 
-Current version: **2.4.3**
+Current version: **2.4.4**
 
 ### Rules
 - **PATCH** — bug fixes, tweaks, small visual changes → `1.7.0` → `1.7.1`
@@ -146,6 +146,7 @@ Current version: **2.4.3**
 | 2.4.1 | The new icon in every browser tab: favicon.ico and a PNG added, and new icon addresses so browsers drop the old one |
 | 2.4.2 | Reading plans from the old app start at day 1, not part way through; Start again button |
 | 2.4.3 | The panel glides with your finger; loading screens like Church Hub's and Service Kit's |
+| 2.4.4 | The name in DM Sans, and the Built by Honest line, both matching every Honest product |
 
 ### Always tell the user
 Before handing over an updated file, end with the deploy command:

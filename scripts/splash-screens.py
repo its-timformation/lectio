@@ -11,15 +11,15 @@ SIZES = [(375,667,2),(414,736,3),(375,812,3),(414,896,2),(414,896,3),(390,844,3)
 logo = (ROOT / "brand/bible-logo.svg").read_text()
 W = float(re.search(r'viewBox="([^"]+)"', logo).group(1).split()[2])
 paths = [re.sub(r'\sfill="[^"]*"', '', p) for p in re.findall(r'<path[^>]*/>', logo)]
-mark = paths[0].replace("<path", '<path fill="#fff"') + paths[1].replace("<path", '<path fill="#fff" fill-opacity="0.62"')
+mark = paths[0].replace("<path", '<path fill="#fff"') + paths[1].replace("<path", '<path fill="#fff" fill-opacity="0.6"')
 name = "".join(p.replace("<path", '<path fill="#fff"') for p in paths[2:])
-LEFT = 61; nameW = W - LEFT
+LEFT = 63; nameW = W - LEFT
 for w, h, r in SIZES:
-    m = min(w, h) * 0.2 / 48; n = m * 0.62; gap = 48 * m * 0.42
+    m = min(w, h) * 0.2 / 48; n = m * 0.55; gap = 48 * m * 0.42
     top = (h - (48 * m + gap + 35 * n)) / 2
     svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w*r}" height="{h*r}" viewBox="0 0 {w} {h}"><rect width="{w}" height="{h}" fill="{COLOUR}"/>'
            f'<g transform="translate({w/2-24*m:.2f} {top:.2f}) scale({m:.4f})">{mark}</g>'
-           f'<g transform="translate({w/2-(LEFT+nameW/2)*n:.2f} {top+48*m+gap-9*n:.2f}) scale({n:.4f})">{name}</g></svg>')
+           f'<g transform="translate({w/2-(LEFT+nameW/2)*n:.2f} {top+48*m+gap-13*n:.2f}) scale({n:.4f})">{name}</g></svg>')
     src = OUT / "tmp.svg"; src.write_text(svg); png = OUT / f"bible-{w}x{h}@{r}.png"
     subprocess.run(["rsvg-convert", str(src), "-o", str(png)], check=True); subprocess.run(["convert", str(png), "-colors", "64", f"PNG8:{png}"], check=True); src.unlink()
     print(f'<link rel="apple-touch-startup-image" href="/splash/{png.name}" media="(device-width:{w}px) and (device-height:{h}px) and (-webkit-device-pixel-ratio:{r}) and (orientation:portrait)">')
